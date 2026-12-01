@@ -1,0 +1,117 @@
+import { useEffect, useState } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { Navbar } from "@/components/Navbar";
+import { Footer, ConsultModal } from "@/components/ContactAndFooter";
+import { PageLoader } from "@/components/PageLoader";
+import { HomePage } from "@/pages/HomePage";
+import { ServicesPage } from "@/pages/ServicesPage";
+import { SolutionsPage } from "@/pages/SolutionsPage";
+import { ProjectsPage } from "@/pages/ProjectsPage";
+import { AboutPage } from "@/pages/AboutPage";
+import { ContactPage } from "@/pages/ContactPage";
+
+const ROUTE_META: Record<string, { title: string; description: string }> = {
+  "/": {
+    title: "Gaintpro Software Technologies | Custom Software, ArcGIS & Business Solutions",
+    description:
+      "Gaintpro Software Technologies delivers custom ERP/CRM software, web & mobile apps, Cloud & DevOps, ArcGIS mapping, voice operations, HRM Portal, and SnapBus.",
+  },
+  "/services": {
+    title: "Services | Gaintpro Software Technologies",
+    description:
+      "Explore custom software & ERP, web & mobile apps, Cloud & DevOps, ArcGIS mapping, voice process operations, and our in-house HRM Portal & SnapBus platforms.",
+  },
+  "/solutions": {
+    title: "Solutions & Technology | Gaintpro Software Technologies",
+    description:
+      "Industry-ready software, HRM Portal, ArcGIS geospatial workflows, and proven engineering platforms for modern enterprises.",
+  },
+  "/projects": {
+    title: "Projects & Case Studies | Gaintpro Software Technologies",
+    description:
+      "Measurable outcomes across custom ERP, ArcGIS utility mapping, healthcare portals, cloud migration, and dedicated voice operations.",
+  },
+  "/about": {
+    title: "About Us | Gaintpro Software Technologies",
+    description:
+      "Learn about Gaintpro Software Technologies Private Limited (CIN: U62099TS2026PTC212265), headquartered in Hyderabad, Telangana.",
+  },
+  "/contact": {
+    title: "Contact Us | Gaintpro Software Technologies",
+    description:
+      "Get in touch with our Hyderabad team at info@gaintpro.in or lokesh.m@gaintpro.in for custom software, GIS mapping, or product demos.",
+  },
+};
+
+function RouteEffects() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    const meta = ROUTE_META[pathname] ?? ROUTE_META["/"];
+    document.title = meta.title;
+    const descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute("content", meta.description);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) {
+      canonicalEl.setAttribute(
+        "href",
+        `https://www.gaintpro.com${pathname === "/" ? "/" : pathname}`
+      );
+    }
+  }, [pathname]);
+  return null;
+}
+
+export function App() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalService, setModalService] = useState<string | undefined>(undefined);
+
+  function openConsult(service?: string) {
+    setModalService(service);
+    setModalOpen(true);
+  }
+
+  return (
+    <BrowserRouter>
+      <PageLoader />
+      <RouteEffects />
+      <div className="min-h-screen flex flex-col bg-white">
+        <Navbar onOpenConsult={() => openConsult()} />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<HomePage onOpenConsult={openConsult} />} />
+            <Route
+              path="/services"
+              element={<ServicesPage onOpenConsult={openConsult} />}
+            />
+            <Route
+              path="/solutions"
+              element={<SolutionsPage onOpenConsult={() => openConsult()} />}
+            />
+            <Route
+              path="/projects"
+              element={<ProjectsPage onOpenConsult={openConsult} />}
+            />
+            <Route
+              path="/about"
+              element={<AboutPage onOpenConsult={() => openConsult()} />}
+            />
+            <Route
+              path="/contact"
+              element={<ContactPage preselectedService={modalService} />}
+            />
+            <Route path="*" element={<HomePage onOpenConsult={openConsult} />} />
+          </Routes>
+        </main>
+        <Footer onOpenConsult={() => openConsult()} />
+        <ConsultModal
+          open={modalOpen}
+          initialService={modalService}
+          onClose={() => setModalOpen(false)}
+        />
+      </div>
+    </BrowserRouter>
+  );
+}
+
+export default App;
