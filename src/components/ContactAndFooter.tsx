@@ -25,20 +25,24 @@ async function submitEnquiry(payload: {
   service: string;
   message: string;
 }) {
-  if (!WEB3FORMS_KEY) {
-    // Local/preview fallback before VITE_WEB3FORMS_KEY is added in Vercel
-    return { ok: true, mode: "preview" as const };
-  }
+  const formData = new FormData();
+  formData.append("access_key", WEB3FORMS_KEY);
+  formData.append(
+    "subject",
+    `[Gaintpro ${payload.source}] ${payload.service} - ${payload.name}`
+  );
+  formData.append("from_name", "Gaintpro Website");
+  formData.append("source", payload.source);
+  formData.append("name", payload.name);
+  formData.append("email", payload.email);
+  if (payload.phone) formData.append("phone", payload.phone);
+  if (payload.company) formData.append("company", payload.company);
+  formData.append("service", payload.service);
+  formData.append("message", payload.message);
 
   const res = await fetch("https://api.web3forms.com/submit", {
     method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      access_key: WEB3FORMS_KEY,
-      subject: `[Gaintpro ${payload.source}] ${payload.service} - ${payload.name}`,
-      from_name: "Gaintpro Website",
-      ...payload,
-    }),
+    body: formData,
   });
 
   const data = (await res.json()) as { success?: boolean; message?: string };
