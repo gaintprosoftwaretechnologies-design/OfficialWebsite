@@ -137,12 +137,6 @@ export function ContactSection({ preselectedService }: { preselectedService?: st
                     >
                       info@gaintpro.in
                     </a>
-                    <a
-                      href="mailto:lokesh.m@gaintpro.in"
-                      className="transition-colors hover:text-blue-600"
-                    >
-                      lokesh.m@gaintpro.in
-                    </a>
                   </div>
                 </div>
               </div>
@@ -410,12 +404,6 @@ export function Footer({ onOpenConsult: _onOpenConsult }: { onOpenConsult?: () =
                     className="transition-colors hover:text-blue-600"
                   >
                     info@gaintpro.in
-                  </a>
-                  <a
-                    href="mailto:lokesh.m@gaintpro.in"
-                    className="transition-colors hover:text-blue-600"
-                  >
-                    lokesh.m@gaintpro.in
                   </a>
                 </div>
               </li>
