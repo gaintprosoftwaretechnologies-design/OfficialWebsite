@@ -1,10 +1,29 @@
 import { useEffect, useState } from "react";
 import gaintproLogo from "../assets/gaintpro-logo.png";
 
+const CRAWLER_UA_RE =
+  /bot|crawler|spider|googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot|facebookexternalhit|twitterbot|linkedinbot|lighthouse|ptst|headlesschrome/i;
+
+function shouldSkipLoader(): boolean {
+  if (typeof window === "undefined" || typeof navigator === "undefined") {
+    return true;
+  }
+  if (navigator.webdriver) return true;
+  if (CRAWLER_UA_RE.test(navigator.userAgent)) return true;
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    return true;
+  }
+  return false;
+}
+
 export function PageLoader() {
-  const [phase, setPhase] = useState<"enter" | "hold" | "exit" | "done">("enter");
+  const [skipImmediate] = useState(() => shouldSkipLoader());
+  const [phase, setPhase] = useState<"enter" | "hold" | "exit" | "done">(
+    () => (shouldSkipLoader() ? "done" : "enter")
+  );
 
   useEffect(() => {
+    if (skipImmediate) return;
     const t1 = setTimeout(() => setPhase("hold"), 150);
     const t2 = setTimeout(() => setPhase("exit"), 4800);
     const t3 = setTimeout(() => setPhase("done"), 5600);
@@ -14,7 +33,7 @@ export function PageLoader() {
       clearTimeout(t2);
       clearTimeout(t3);
     };
-  }, []);
+  }, [skipImmediate]);
 
   if (phase === "done") return null;
 
