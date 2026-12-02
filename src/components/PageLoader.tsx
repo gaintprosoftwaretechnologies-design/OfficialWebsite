@@ -24,9 +24,9 @@ export function PageLoader() {
 
   useEffect(() => {
     if (skipImmediate) return;
-    const t1 = setTimeout(() => setPhase("hold"), 100);
-    const t2 = setTimeout(() => setPhase("exit"), 2800);
-    const t3 = setTimeout(() => setPhase("done"), 3500);
+    const t1 = setTimeout(() => setPhase("hold"), 80);
+    const t2 = setTimeout(() => setPhase("exit"), 1350);
+    const t3 = setTimeout(() => setPhase("done"), 2000);
 
     return () => {
       clearTimeout(t1);
@@ -79,7 +79,7 @@ export function PageLoader() {
         {/* Sleek 2px Hairline Bar */}
         <div className="mt-7 h-[2px] w-48 overflow-hidden rounded-full bg-slate-100 sm:w-64">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-blue-600 via-sky-500 to-blue-600 transition-all duration-[2700ms] ease-out"
+            className="h-full rounded-full bg-gradient-to-r from-blue-600 via-sky-500 to-blue-600 transition-all duration-[1300ms] ease-out"
             style={{ width: phase === "enter" ? "0%" : "100%" }}
           />
         </div>
