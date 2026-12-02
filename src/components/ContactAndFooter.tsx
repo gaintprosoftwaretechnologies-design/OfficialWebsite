@@ -12,7 +12,9 @@ function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
 }
 import gaintproLogo from "../assets/gaintpro-logo.png";
 
-const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
+const WEB3FORMS_KEY =
+  (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ||
+  "452bf7a7-4cce-4110-a92b-f25619312da1";
 
 async function submitEnquiry(payload: {
   source: string;
