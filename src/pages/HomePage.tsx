@@ -491,11 +491,10 @@ export function HomePage({ onOpenConsult }: { onOpenConsult: (service?: string) 
 
       {/* Client Reviews / Testimonials Carousel - Full-viewport on desktop */}
       <section className="relative overflow-hidden border-t border-slate-200/80 bg-white py-14 sm:py-20 lg:flex lg:min-h-[calc(100vh-104px)] lg:items-center">
-        <img
-          src={reviewsBg}
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${reviewsBg})` }}
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-white/45 to-white/30" />
 
