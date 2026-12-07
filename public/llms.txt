@@ -1,0 +1,37 @@
+# Gaintpro Software Technologies Private Limited
+
+> Official website: https://www.gaintpro.com
+
+Gaintpro Software Technologies Private Limited (CIN: U62099TS2026PTC212265) is a technology and managed operations company headquartered in Serilingampally (Hafeezpet), Hyderabad, Telangana, India. Incorporated in February 2026, Gaintpro helps growing enterprises build reliable software, clean geospatial data, and responsive customer support teams under one roof.
+
+## Core Services
+- **Custom Software & ERP:** Tailored ERP, CRM, role-based enterprise portals, GST billing, and legacy modernization.
+- **Web & Mobile Apps:** Fast, SEO-ready React & Next.js web platforms and cross-platform iOS/Android mobile apps.
+- **Cloud & DevOps:** AWS and Microsoft Azure migration, Docker & Kubernetes containerization, CI/CD pipelines, and automated backups.
+- **ArcGIS Mapping & Geospatial Data:** Land parcel, utility, and telecom digitization in ArcGIS Pro/Enterprise, CAD-to-GIS conversion, topology validation, and multi-stage QA/QC (99.5%+ spatial accuracy).
+- **Voice Process & BPO:** Dedicated inbound customer care, outbound verification, CRM call logging, QA audits, and daily MIS reporting (94%+ first-call resolution).
+- **Consulting & Staffing:** Pre-vetted software and operational talent augmentation, systems architecture audits, and interview readiness programs.
+
+## In-House Software Products (Ready to Deploy & White-Label)
+- **HRM Portal:** End-to-end human resource and payroll management system covering employee onboarding, attendance, shift scheduling, leave approvals, and automated payroll.
+- **SnapBus:** Smart bus ticketing, route scheduling, interactive seat reservation, agent counter booking, and daily fleet revenue reporting platform.
+
+## Key Pages
+- Home: https://www.gaintpro.com/
+- Services & FAQs: https://www.gaintpro.com/services
+- Solutions & Technology Stack: https://www.gaintpro.com/solutions
+- Projects & Case Studies: https://www.gaintpro.com/projects
+- About Gaintpro: https://www.gaintpro.com/about
+- Contact & Consultation: https://www.gaintpro.com/contact
+
+## Governance & Standards
+- 100% client intellectual property and source code ownership.
+- Mutual NDAs executed before discovery, with role-based access control (RBAC) and encrypted data transfers.
+- Flexible hiring models: One-Time Project, Dedicated Monthly Team, and Ongoing Support & Operations.
+
+## Contact
+- Email: info@gaintpro.in
+- Phone: +91-7842244867
+- Address: Serilingampally (Hafeezpet), Hyderabad, Telangana, India
+- Business Hours: Monday – Saturday, 9:30 AM – 6:30 PM IST
+- LinkedIn: https://in.linkedin.com/company/gaint-pro-software-technologies

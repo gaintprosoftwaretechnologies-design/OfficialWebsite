@@ -67,6 +67,61 @@ const ROUTES = [
   },
 ];
 
+const SERVICES_FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Do we get 100% ownership of our source code and project data?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Every custom software build, database schema, cloud configuration, and ArcGIS deliverable is handed over with 100% client intellectual property ownership, clean Git history, and technical documentation.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How do you enforce data security, confidentiality, and NDAs?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "We execute mutual NDAs before discovery begins and enforce role-based access control (RBAC), encrypted data transfers, isolated client environments, and strict audit logging across both software and operational teams.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What quality assurance standards do you follow before delivery?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Software projects go through peer code reviews, automated testing, and staging verification. ArcGIS projects undergo multi-stage topology and attribute QA/QC (99.5%+ accuracy), while voice operations are audited daily for QA and CSAT.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can we customize your in-house products (HRM Portal & SnapBus) for our brand?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Both HRM Portal and SnapBus can be white-labeled, customized with your specific business rules, and deployed on your preferred cloud or dedicated server within weeks.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How quickly can Gaintpro onboard a project or dedicated team?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Software discovery and architecture kick off within 3-5 business days. Dedicated ArcGIS analysts or trained voice-process specialists can be onboarded into your workflow within 1-2 weeks.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Do you offer formal SLAs and post-launch maintenance?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. We provide structured SLA agreements covering uptime monitoring, security patching, bug resolution, and continuous feature enhancements after go-live.",
+      },
+    },
+  ],
+};
+
 const baseHtml = fs.readFileSync(BASE_HTML_PATH, "utf8");
 
 for (const item of ROUTES) {
@@ -84,6 +139,13 @@ for (const item of ROUTES) {
       /<div id="root"><\/div>/,
       `<div id="root"><main><h1>${item.h1}</h1><p>${item.summary}</p></main></div>`
     );
+
+  if (item.route === "/services") {
+    html = html.replace(
+      /<\/head>/,
+      `  <script type="application/ld+json">${JSON.stringify(SERVICES_FAQ_SCHEMA)}</script>\n  </head>`
+    );
+  }
 
   if (item.route === "/") {
     fs.writeFileSync(BASE_HTML_PATH, html, "utf8");
