@@ -12,34 +12,34 @@ import { ContactPage } from "@/pages/ContactPage";
 
 const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Gaintpro Software Technologies | Custom Software, ArcGIS & Business Solutions",
+    title: "Gaintpro Software Technologies | Software & GIS Solutions",
     description:
-      "Gaintpro Software Technologies delivers custom ERP/CRM software, web & mobile apps, Cloud & DevOps, ArcGIS mapping, voice operations, HRM Portal, and SnapBus.",
+      "Gaintpro Software Technologies delivers custom ERP/CRM software, web apps, ArcGIS mapping, voice operations, HRM Portal, and SnapBus from Hyderabad.",
   },
   "/services": {
     title: "Services | Gaintpro Software Technologies",
     description:
-      "Explore custom software & ERP, web & mobile apps, Cloud & DevOps, ArcGIS mapping, voice process operations, and our in-house HRM Portal & SnapBus platforms.",
+      "Explore custom software & ERP, web & mobile apps, Cloud & DevOps, ArcGIS mapping, voice operations, and our in-house HRM Portal & SnapBus platforms.",
   },
   "/solutions": {
-    title: "Solutions & Technology | Gaintpro Software Technologies",
+    title: "Solutions & Tech | Gaintpro Software Technologies",
     description:
-      "Industry-ready software, HRM Portal, ArcGIS geospatial workflows, and proven engineering platforms for modern enterprises.",
+      "Industry-ready software, HRM Portal, ArcGIS geospatial workflows, and proven engineering platforms built for modern enterprises and growing teams.",
   },
   "/projects": {
-    title: "Projects & Case Studies | Gaintpro Software Technologies",
+    title: "Projects & Case Studies | Gaintpro Technologies",
     description:
-      "Measurable outcomes across custom ERP, ArcGIS utility mapping, healthcare portals, cloud migration, and dedicated voice operations.",
+      "Explore measurable outcomes across custom ERP systems, ArcGIS utility mapping, healthcare portals, cloud migration, and dedicated voice operations.",
   },
   "/about": {
     title: "About Us | Gaintpro Software Technologies",
     description:
-      "Learn about Gaintpro Software Technologies Private Limited (CIN: U62099TS2026PTC212265), headquartered in Hyderabad, Telangana.",
+      "Learn about Gaintpro Software Technologies Private Limited (CIN: U62099TS2026PTC212265), a software and operations partner based in Hyderabad.",
   },
   "/contact": {
     title: "Contact Us | Gaintpro Software Technologies",
     description:
-      "Get in touch with our Hyderabad team at info@gaintpro.in or lokesh.m@gaintpro.in for custom software, GIS mapping, or product demos.",
+      "Contact Gaintpro Software Technologies in Hyderabad at info@gaintpro.in or +91-7842244867 for custom software, GIS mapping, or product demos.",
   },
 };
 

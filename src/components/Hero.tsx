@@ -6,11 +6,10 @@ export function Hero({ onOpenConsult }: { onOpenConsult: () => void }) {
   return (
     <section className="relative flex items-center overflow-hidden border-b border-slate-200/80 bg-white lg:min-h-[calc(100vh-104px)]">
       {/* Hero Background Image */}
-      <img
-        src={heroBg}
-        alt=""
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+        className="pointer-events-none absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${heroBg})` }}
       />
       {/* Soft readability gradient overlay */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/85 via-white/65 to-white/30" />

@@ -14,11 +14,10 @@ export function ServicesPage({ onOpenConsult }: { onOpenConsult: (service?: stri
     <>
       {/* Services Page Hero Banner with services-bg.jpg */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-white py-14 sm:py-20">
-        <img
-          src={servicesBg}
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${servicesBg})` }}
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/90 via-white/72 to-white/35" />
 

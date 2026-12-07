@@ -9,11 +9,10 @@ export function SolutionsPage({ onOpenConsult }: { onOpenConsult: () => void }) 
     <>
       {/* Solutions Hero Banner with solutions-bg.jpg */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-white py-14 sm:py-20">
-        <img
-          src={solutionsBg}
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${solutionsBg})` }}
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/88 via-white/65 to-white/25" />
 

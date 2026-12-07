@@ -306,11 +306,10 @@ export function HomePage({ onOpenConsult }: { onOpenConsult: (service?: string) 
 
       {/* Why Gaintpro (6 Cards with Background Image - Full-viewport on desktop) */}
       <section className="relative overflow-hidden py-14 text-white sm:py-20 lg:flex lg:min-h-[calc(100vh-104px)] lg:items-center">
-        <img
-          src={whyBg}
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${whyBg})` }}
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0B132B]/45 via-[#0B132B]/30 to-[#0B132B]/55" />
 

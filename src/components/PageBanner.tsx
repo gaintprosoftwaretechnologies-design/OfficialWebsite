@@ -44,11 +44,10 @@ export function BottomCta({
 }) {
   return (
     <section className="relative flex items-center overflow-hidden border-t border-slate-200/80 bg-white py-16 sm:py-24 lg:min-h-[calc(100vh-104px)]">
-      <img
-        src={reviewsBg}
-        alt=""
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full -scale-y-100 object-cover object-center"
+        className="pointer-events-none absolute inset-0 -scale-y-100 bg-cover bg-center"
+        style={{ backgroundImage: `url(${reviewsBg})` }}
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/30 via-white/45 to-white/75" />
 

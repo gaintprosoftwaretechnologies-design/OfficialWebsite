@@ -37,11 +37,10 @@ export function ProjectsPage({ onOpenConsult }: { onOpenConsult: (service?: stri
     <>
       {/* Projects Hero Banner with projects-bg.jpg */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-white py-14 sm:py-20">
-        <img
-          src={projectsBg}
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${projectsBg})` }}
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/88 via-white/65 to-white/25" />
 

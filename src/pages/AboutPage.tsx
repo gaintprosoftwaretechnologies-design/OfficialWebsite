@@ -20,11 +20,10 @@ export function AboutPage({ onOpenConsult }: { onOpenConsult: () => void }) {
     <>
       {/* About Hero Banner with about-bg.png */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-white py-14 sm:py-20">
-        <img
-          src={aboutBg}
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${aboutBg})` }}
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/92 via-white/75 to-white/35" />
 

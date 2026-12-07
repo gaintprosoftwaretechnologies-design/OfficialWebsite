@@ -7,11 +7,10 @@ export function ContactPage({ preselectedService }: { preselectedService?: strin
     <>
       {/* Contact Page Hero Banner with contact-bg.jpg */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-white py-14 sm:py-20">
-        <img
-          src={contactBg}
-          alt=""
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${contactBg})` }}
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/88 to-white/45" />
 
