@@ -14,7 +14,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|robots\\.txt|sitemap\\.xml|BingSiteAuth\\.xml|llms\\.txt|favicon\\.png).*)",
+      "source": "/((?!assets/|robots\\.txt|sitemap\\.xml|BingSiteAuth\\.xml|llms\\.txt|favicon\\.png|favicon\\.ico).*)",
       "destination": "/index.html"
     }
   ]
