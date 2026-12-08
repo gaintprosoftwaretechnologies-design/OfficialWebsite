@@ -11,7 +11,7 @@ import { AboutPage } from "@/pages/AboutPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { CareersPage } from "@/pages/CareersPage";
 
-const ROUTE_META: Record<string, { title: string; description: string }> = {
+export const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/": {
     title: "Gaintpro Software Technologies | Software & GIS Solutions",
     description:
@@ -49,26 +49,34 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   },
 };
 
+function normalizeRoutePath(pathname: string): string {
+  if (pathname === "/") return "/";
+  return pathname.replace(/\/+$/, "") || "/";
+}
+
 function RouteEffects() {
   const { pathname } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    const meta = ROUTE_META[pathname] ?? ROUTE_META["/"];
+    const normalized = normalizeRoutePath(pathname);
+    const meta = ROUTE_META[normalized] ?? ROUTE_META["/"];
     document.title = meta.title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute("content", meta.description);
+    const canonicalUrl = `https://www.gaintpro.com${normalized === "/" ? "/" : normalized}`;
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) {
-      canonicalEl.setAttribute(
-        "href",
-        `https://www.gaintpro.com${pathname === "/" ? "/" : pathname}`
-      );
+      canonicalEl.setAttribute("href", canonicalUrl);
+    }
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) {
+      ogUrlEl.setAttribute("content", canonicalUrl);
     }
   }, [pathname]);
   return null;
 }
 
-export function App() {
+export function AppShell() {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalService, setModalService] = useState<string | undefined>(undefined);
 
@@ -78,7 +86,7 @@ export function App() {
   }
 
   return (
-    <BrowserRouter>
+    <>
       <PageLoader />
       <RouteEffects />
       <div className="min-h-screen flex flex-col bg-white">
@@ -117,6 +125,14 @@ export function App() {
           onClose={() => setModalOpen(false)}
         />
       </div>
+    </>
+  );
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
     </BrowserRouter>
   );
 }

@@ -17,13 +17,11 @@ function shouldSkipLoader(): boolean {
 }
 
 export function PageLoader() {
-  const [skipImmediate] = useState(() => shouldSkipLoader());
-  const [phase, setPhase] = useState<"enter" | "hold" | "exit" | "done">(
-    () => (shouldSkipLoader() ? "done" : "enter")
-  );
+  const [phase, setPhase] = useState<"enter" | "hold" | "exit" | "done">("done");
 
   useEffect(() => {
-    if (skipImmediate) return;
+    if (shouldSkipLoader()) return;
+    setPhase("enter");
     const t1 = setTimeout(() => setPhase("hold"), 80);
     const t2 = setTimeout(() => setPhase("exit"), 1350);
     const t3 = setTimeout(() => setPhase("done"), 2000);
@@ -33,7 +31,7 @@ export function PageLoader() {
       clearTimeout(t2);
       clearTimeout(t3);
     };
-  }, [skipImmediate]);
+  }, []);
 
   if (phase === "done") return null;
 
