@@ -137,7 +137,7 @@ for (const item of ROUTES) {
     )
     .replace(
       /<div id="root"><\/div>/,
-      `<div id="root"><main><h1>${item.h1}</h1><p>${item.summary}</p></main></div>`
+      `<div id="root"><main style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"><h1>${item.h1}</h1><p>${item.summary}</p></main></div>`
     );
 
   if (item.route === "/services") {
