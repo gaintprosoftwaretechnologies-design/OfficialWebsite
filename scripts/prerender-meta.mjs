@@ -65,6 +65,16 @@ const ROUTES = [
     summary:
       "Reach out to our Hyderabad team at info@gaintpro.in or +91-7842244867 for custom software, HRM Portal, SnapBus, ArcGIS mapping, or voice operations.",
   },
+  {
+    route: "/careers",
+    title: "Careers | Gaintpro Software Technologies",
+    description:
+      "Explore careers at Gaintpro Software Technologies in Hyderabad. Send your resume or details to info@gaintpro.in for software, ArcGIS, and voice operations roles.",
+    canonical: "https://www.gaintpro.com/careers",
+    h1: "Build Your Career With Gaintpro Software Technologies",
+    summary:
+      "Share your resume or profile details with info@gaintpro.in. Whenever a matching requirement opens up, our hiring team will follow up via email or phone call.",
+  },
 ];
 
 const SERVICES_FAQ_SCHEMA = {

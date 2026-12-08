@@ -16,7 +16,7 @@ const WEB3FORMS_KEY =
   (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ||
   "452bf7a7-4cce-4110-a92b-f25619312da1";
 
-async function submitEnquiry(payload: {
+export async function submitEnquiry(payload: {
   source: string;
   name: string;
   email: string;
@@ -378,6 +378,7 @@ export function Footer({ onOpenConsult: _onOpenConsult }: { onOpenConsult?: () =
                 <li><Link to="/about" className="transition-colors hover:text-blue-600">About Us</Link></li>
                 <li><Link to="/solutions" className="transition-colors hover:text-blue-600">Solutions</Link></li>
                 <li><Link to="/projects" className="transition-colors hover:text-blue-600">Projects</Link></li>
+                <li><Link to="/careers" className="transition-colors hover:text-blue-600">Careers</Link></li>
                 <li><Link to="/contact" className="transition-colors hover:text-blue-600">Contact</Link></li>
               </ul>
             </div>

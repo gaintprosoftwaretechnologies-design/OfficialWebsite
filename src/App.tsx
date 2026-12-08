@@ -9,6 +9,7 @@ import { SolutionsPage } from "@/pages/SolutionsPage";
 import { ProjectsPage } from "@/pages/ProjectsPage";
 import { AboutPage } from "@/pages/AboutPage";
 import { ContactPage } from "@/pages/ContactPage";
+import { CareersPage } from "@/pages/CareersPage";
 
 const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/": {
@@ -40,6 +41,11 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
     title: "Contact Us | Gaintpro Software Technologies",
     description:
       "Contact Gaintpro Software Technologies in Hyderabad at info@gaintpro.in or +91-7842244867 for custom software, GIS mapping, or product demos.",
+  },
+  "/careers": {
+    title: "Careers | Gaintpro Software Technologies",
+    description:
+      "Explore careers at Gaintpro Software Technologies in Hyderabad. Send your resume or details to info@gaintpro.in for software, ArcGIS, and voice operations roles.",
   },
 };
 
@@ -100,6 +106,7 @@ export function App() {
               path="/contact"
               element={<ContactPage preselectedService={modalService} />}
             />
+            <Route path="/careers" element={<CareersPage />} />
             <Route path="*" element={<HomePage onOpenConsult={openConsult} />} />
           </Routes>
         </main>
