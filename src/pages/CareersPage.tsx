@@ -70,10 +70,7 @@ export function CareersPage() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl animate-fade-up">
-            <span className="inline-block rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700">
-              Careers at Gaintpro
-            </span>
-            <h1 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl lg:text-5xl">
+            <h1 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl lg:text-5xl">
               Build Your Career With Gaintpro Software Technologies
             </h1>
             <p className="mt-4 text-base font-medium leading-relaxed text-slate-700 sm:text-lg">
@@ -92,10 +89,7 @@ export function CareersPage() {
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Left: Hiring Contact Details */}
             <Reveal direction="left" className="lg:col-span-5">
-              <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700">
-                Hiring &amp; Talent Pool
-              </span>
-              <h2 className="mt-4 font-heading text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl">
+              <h2 className="font-heading text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl">
                 Connect with our hiring team
               </h2>
               <p className="mt-3 text-base leading-relaxed text-slate-600">
