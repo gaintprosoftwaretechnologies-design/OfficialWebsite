@@ -81,9 +81,18 @@ const SERVICES_FAQ_SCHEMA = {
   ],
 };
 
+const ROUTE_NAMES = {
+  "/services": "Services",
+  "/solutions": "Solutions",
+  "/projects": "Projects",
+  "/about": "About Us",
+  "/contact": "Contact Us",
+  "/careers": "Careers",
+};
+
 for (const [route, meta] of Object.entries(ROUTE_META)) {
   const appHtml = render(route);
-  const canonicalUrl = `https://www.gaintpro.com${route === "/" ? "/" : route}`;
+  const canonicalUrl = `https://www.gaintprosoftwaretechnologies.com${route === "/" ? "/" : route}`;
 
   let html = template.replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`);
   html = html.replace(
@@ -91,7 +100,7 @@ for (const [route, meta] of Object.entries(ROUTE_META)) {
     `<title>${escapeHtml(meta.title)}</title>`
   );
   html = html.replace(
-    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,
     `<meta name="description" content="${escapeAttr(meta.description)}" />`
   );
   html = html.replace(
@@ -102,6 +111,47 @@ for (const [route, meta] of Object.entries(ROUTE_META)) {
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/,
     `<meta property="og:url" content="${canonicalUrl}" />`
   );
+  html = html.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/s,
+    `<meta property="og:title" content="${escapeAttr(meta.title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/s,
+    `<meta property="og:description" content="${escapeAttr(meta.description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/>/s,
+    `<meta name="twitter:title" content="${escapeAttr(meta.title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/>/s,
+    `<meta name="twitter:description" content="${escapeAttr(meta.description)}" />`
+  );
+
+  if (route !== "/" && ROUTE_NAMES[route]) {
+    const breadcrumbSchema = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://www.gaintprosoftwaretechnologies.com/",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: ROUTE_NAMES[route],
+          item: canonicalUrl,
+        },
+      ],
+    };
+    html = html.replace(
+      /<\/head>/,
+      `  <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>\n  </head>`
+    );
+  }
 
   if (route === "/services") {
     html = html.replace(

@@ -4,4 +4,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://www.gaintpro.com/sitemap.xml
+Sitemap: https://www.gaintprosoftwaretechnologies.com/sitemap.xml

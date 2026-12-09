@@ -1,6 +1,6 @@
 # Gaintpro Software Technologies Private Limited
 
-> Official website: https://www.gaintpro.com
+> Official website: https://www.gaintprosoftwaretechnologies.com
 
 Gaintpro Software Technologies Private Limited (CIN: U62099TS2026PTC212265) is a technology and managed operations company headquartered in Serilingampally (Hafeezpet), Hyderabad, Telangana, India. Incorporated in February 2026, Gaintpro helps growing enterprises build reliable software, clean geospatial data, and responsive customer support teams under one roof.
 
@@ -17,12 +17,13 @@ Gaintpro Software Technologies Private Limited (CIN: U62099TS2026PTC212265) is a
 - **SnapBus:** Smart bus ticketing, route scheduling, interactive seat reservation, agent counter booking, and daily fleet revenue reporting platform.
 
 ## Key Pages
-- Home: https://www.gaintpro.com/
-- Services & FAQs: https://www.gaintpro.com/services
-- Solutions & Technology Stack: https://www.gaintpro.com/solutions
-- Projects & Case Studies: https://www.gaintpro.com/projects
-- About Gaintpro: https://www.gaintpro.com/about
-- Contact & Consultation: https://www.gaintpro.com/contact
+- Home: https://www.gaintprosoftwaretechnologies.com/
+- Services & FAQs: https://www.gaintprosoftwaretechnologies.com/services
+- Solutions & Technology Stack: https://www.gaintprosoftwaretechnologies.com/solutions
+- Projects & Case Studies: https://www.gaintprosoftwaretechnologies.com/projects
+- About Gaintpro: https://www.gaintprosoftwaretechnologies.com/about
+- Contact & Consultation: https://www.gaintprosoftwaretechnologies.com/contact
+- Careers: https://www.gaintprosoftwaretechnologies.com/careers
 
 ## Governance & Standards
 - 100% client intellectual property and source code ownership.

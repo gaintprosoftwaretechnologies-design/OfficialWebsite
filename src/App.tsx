@@ -13,9 +13,9 @@ import { CareersPage } from "@/pages/CareersPage";
 
 export const ROUTE_META: Record<string, { title: string; description: string }> = {
   "/": {
-    title: "Gaintpro Software Technologies | Software & GIS Solutions",
+    title: "GaintPro Software Technologies | IT & Business Solutions",
     description:
-      "Gaintpro Software Technologies delivers custom ERP/CRM software, web apps, ArcGIS mapping, voice operations, HRM Portal, and SnapBus from Hyderabad.",
+      "GaintPro delivers custom software development, ERP solutions, web applications, GIS mapping and customer support services for growing businesses.",
   },
   "/services": {
     title: "Services | Gaintpro Software Technologies",
@@ -63,7 +63,7 @@ function RouteEffects() {
     document.title = meta.title;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute("content", meta.description);
-    const canonicalUrl = `https://www.gaintpro.com${normalized === "/" ? "/" : normalized}`;
+    const canonicalUrl = `https://www.gaintprosoftwaretechnologies.com${normalized === "/" ? "/" : normalized}`;
     const canonicalEl = document.querySelector('link[rel="canonical"]');
     if (canonicalEl) {
       canonicalEl.setAttribute("href", canonicalUrl);
