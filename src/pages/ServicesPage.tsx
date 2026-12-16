@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { BottomCta } from "@/components/PageBanner";
 import { ServicesShowcase } from "@/components/ServicesShowcase";
-import { ProductShowcase } from "@/components/ProductShowcase";
 import { ENGAGEMENT_MODELS, INHOUSE_PRODUCTS, SERVICE_FAQS } from "@/data/siteData";
 import { CheckCircle2, ChevronDown, ArrowRight, ShieldCheck } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -118,8 +117,6 @@ export function ServicesPage({ onOpenConsult }: { onOpenConsult: (service?: stri
           </div>
         </div>
       </section>
-
-      <ProductShowcase onRequestDemo={onOpenConsult} />
 
       {/* Engagement Models */}
       <section className="border-t border-slate-200/80 bg-[#F7F9FC] py-16 sm:py-20">
