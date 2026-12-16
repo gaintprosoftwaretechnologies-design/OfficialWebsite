@@ -15,8 +15,8 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-6 lg:px-8 pointer-events-none">
-      <div className="pointer-events-auto mx-auto max-w-7xl rounded-2xl border border-slate-200/80 bg-white/85 px-4 py-2.5 shadow-lg shadow-blue-950/5 backdrop-blur-xl sm:px-6">
+    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           {/* Logo */}
           <Link to="/" className="flex items-center group shrink-0">
