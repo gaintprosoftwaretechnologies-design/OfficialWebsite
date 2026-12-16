@@ -262,7 +262,7 @@ export function AboutPage({ onOpenConsult }: { onOpenConsult: () => void }) {
                 </div>
               </div>
               <Link
-                to="/contact"
+                to="/careers"
                 className="shrink-0 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
               >
                 Connect with Talent Desk
