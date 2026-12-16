@@ -2,6 +2,7 @@ import { BottomCta } from "@/components/PageBanner";
 import { INDUSTRIES, TECH_STACK } from "@/data/siteData";
 import { Building2, Code2, Workflow, MonitorSmartphone, Server, Globe } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { ArchitectureExplorer } from "@/components/ArchitectureExplorer";
 import solutionsBg from "../assets/solutions-bg.jpg";
 
 export function SolutionsPage({ onOpenConsult }: { onOpenConsult: () => void }) {
@@ -187,6 +188,8 @@ export function SolutionsPage({ onOpenConsult }: { onOpenConsult: () => void }) 
           </div>
         </div>
       </section>
+
+      <ArchitectureExplorer />
 
       <BottomCta
         onOpenConsult={onOpenConsult}

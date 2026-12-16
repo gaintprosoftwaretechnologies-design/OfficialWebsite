@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/ContactAndFooter";
+import { GaintproAssistant } from "@/components/GaintproAssistant";
 import { PageLoader } from "@/components/PageLoader";
 import { HomePage } from "@/pages/HomePage";
 import { ServicesPage } from "@/pages/ServicesPage";
@@ -119,6 +120,7 @@ export function AppShell() {
           </Routes>
         </main>
         <Footer />
+        <GaintproAssistant />
       </div>
     </>
   );

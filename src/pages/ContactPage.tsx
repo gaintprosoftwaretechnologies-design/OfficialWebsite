@@ -1,8 +1,19 @@
+import { useState } from "react";
 import { ContactSection } from "@/components/ContactAndFooter";
+import { ScopeEstimator } from "@/components/ScopeEstimator";
 import { Reveal } from "@/components/Reveal";
 import contactBg from "../assets/contact-bg.jpg";
 
 export function ContactPage({ preselectedService }: { preselectedService?: string }) {
+  const [selectedService, setSelectedService] = useState(preselectedService);
+  const [prefillBrief, setPrefillBrief] = useState<string | undefined>(undefined);
+
+  function handleApplyScope(svc: string, brief: string) {
+    setSelectedService(svc);
+    setPrefillBrief(brief);
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  }
+
   return (
     <>
       {/* Contact Page Hero Banner with contact-bg.jpg */}
@@ -31,7 +42,12 @@ export function ContactPage({ preselectedService }: { preselectedService?: strin
         </div>
       </section>
 
-      <ContactSection preselectedService={preselectedService} />
+      <ScopeEstimator onApplyToForm={handleApplyScope} />
+
+      <ContactSection
+        preselectedService={selectedService}
+        preselectedMessage={prefillBrief}
+      />
 
       <section className="border-t border-slate-200/80 bg-[#F7F9FC] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

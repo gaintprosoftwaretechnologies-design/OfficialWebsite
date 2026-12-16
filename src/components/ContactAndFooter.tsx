@@ -1,4 +1,4 @@
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Mail, Clock, CheckCircle2, Send, X, Loader2, Phone } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -52,7 +52,13 @@ export async function submitEnquiry(payload: {
   return { ok: true, mode: "live" as const };
 }
 
-export function ContactSection({ preselectedService }: { preselectedService?: string }) {
+export function ContactSection({
+  preselectedService,
+  preselectedMessage,
+}: {
+  preselectedService?: string;
+  preselectedMessage?: string;
+}) {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -61,7 +67,18 @@ export function ContactSection({ preselectedService }: { preselectedService?: st
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
   const [service, setService] = useState(preselectedService || "Custom Software & ERP");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(preselectedMessage || "");
+
+  useEffect(() => {
+    if (preselectedService) setService(preselectedService);
+  }, [preselectedService]);
+
+  useEffect(() => {
+    if (preselectedMessage) {
+      setSubmitted(false);
+      setMessage(preselectedMessage);
+    }
+  }, [preselectedMessage]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
