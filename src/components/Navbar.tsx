@@ -16,26 +16,26 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           {/* Logo */}
           <Link to="/" className="flex items-center group shrink-0">
             <img
               src={gaintproLogo}
               alt="Gaintpro Software Technologies"
-              className="h-11 w-auto object-contain sm:h-12 transition-transform group-hover:scale-[1.02]"
+              className="h-14 w-auto object-contain sm:h-16 transition-transform group-hover:scale-[1.02]"
             />
           </Link>
 
           {/* Desktop Floating Pill Nav */}
-          <nav className="hidden items-center gap-1 rounded-full border border-slate-200/70 bg-slate-100/80 p-1 font-heading md:flex">
+          <nav className="hidden items-center gap-1.5 rounded-full border border-slate-200/70 bg-slate-100/80 p-1.5 font-heading md:flex">
             {NAV_LINKS.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === "/"}
                 className={({ isActive }) =>
-                  `rounded-full px-4 py-1.5 text-[14px] font-semibold tracking-tight transition-all ${
+                  `rounded-full px-4 py-2 text-[15px] font-semibold tracking-tight transition-all ${
                     isActive
                       ? "bg-white text-blue-600 shadow-xs"
                       : "text-slate-600 hover:text-[#0B132B]"
@@ -51,7 +51,7 @@ export function Navbar() {
           <div className="hidden items-center font-heading md:flex">
             <NavLink
               to="/contact"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-[14px] font-semibold tracking-tight text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md active:scale-[0.99]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-5 py-2.5 text-[15px] font-semibold tracking-tight text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md active:scale-[0.99]"
             >
               Contact Us <ArrowRight className="h-4 w-4" />
             </NavLink>
