@@ -1,6 +1,17 @@
 import { useState, FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { MessageSquare, X, Send, Sparkles, ArrowRight } from "lucide-react";
+import {
+  MessageSquare,
+  X,
+  Send,
+  Sparkles,
+  ArrowRight,
+  Bot,
+  Briefcase,
+  Layers,
+  MapPin,
+  Phone,
+} from "lucide-react";
 
 type ChatMessage = {
   sender: "bot" | "user";
@@ -9,11 +20,11 @@ type ChatMessage = {
 };
 
 const QUICK_PROMPTS = [
-  "What services do you offer?",
-  "Tell me about HRM Portal & SnapBus",
-  "How do you handle ArcGIS mapping?",
-  "Careers & hiring",
-  "Contact details",
+  { label: "Services", query: "What services do you offer?", icon: Layers },
+  { label: "HRM & SnapBus", query: "Tell me about HRM Portal & SnapBus", icon: Sparkles },
+  { label: "ArcGIS Mapping", query: "How do you handle ArcGIS mapping?", icon: MapPin },
+  { label: "Careers", query: "Careers & hiring", icon: Briefcase },
+  { label: "Contact", query: "Contact details", icon: Phone },
 ];
 
 function getReply(input: string): Omit<ChatMessage, "sender"> {
@@ -62,7 +73,7 @@ export function GaintproAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       sender: "bot",
-      text: "Hi! I'm the GaintPro Assistant. Ask me about our services, HRM Portal, SnapBus, ArcGIS mapping, or Careers.",
+      text: "Hi! Welcome to GaintPro Software Technologies. How can I help you today?",
     },
   ]);
 
@@ -86,109 +97,144 @@ export function GaintproAssistant() {
   return (
     <div className="fixed bottom-5 right-5 z-50">
       {open && (
-        <div className="mb-3 flex w-[calc(100vw-2.5rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-          {/* Header */}
-          <div className="flex items-center justify-between bg-[#0B132B] px-4 py-3 text-white">
-            <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-600">
-                <Sparkles className="h-4 w-4 text-white" />
+        <div className="animate-scale-in mb-3.5 flex w-[calc(100vw-2.5rem)] max-w-[380px] flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_24px_60px_-15px_rgba(11,19,43,0.3)]">
+          {/* Gradient Header */}
+          <div className="relative overflow-hidden bg-gradient-to-r from-[#0B132B] via-[#13224D] to-blue-700 px-5 py-4 text-white">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/25 backdrop-blur-sm">
+                  <Sparkles className="h-5 w-5 text-blue-200" />
+                  <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[#0B132B] bg-emerald-400" />
+                </div>
+                <div>
+                  <p className="font-heading text-[15px] font-bold leading-tight">
+                    GaintPro Assistant
+                  </p>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-[11px] font-medium text-blue-100/90">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    Online &bull; Instant answers
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="font-heading text-sm font-bold leading-tight">
-                  GaintPro Assistant
-                </p>
-                <p className="text-[11px] text-slate-300">
-                  Instant answers &amp; guidance
-                </p>
-              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close assistant"
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close assistant"
-              className="rounded-lg p-1 text-slate-300 transition-colors hover:bg-white/10 hover:text-white cursor-pointer"
-            >
-              <X className="h-4 w-4" />
-            </button>
           </div>
 
           {/* Messages */}
-          <div className="max-h-72 space-y-3 overflow-y-auto bg-[#F7F9FC] p-4">
+          <div className="max-h-72 space-y-3.5 overflow-y-auto bg-gradient-to-b from-[#F7F9FC] to-white p-4">
             {messages.map((m, idx) => (
               <div
                 key={idx}
-                className={`flex flex-col ${
-                  m.sender === "user" ? "items-end" : "items-start"
+                className={`flex items-end gap-2 ${
+                  m.sender === "user" ? "justify-end" : "justify-start"
                 }`}
               >
+                {m.sender === "bot" && (
+                  <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                    <Bot className="h-3.5 w-3.5" />
+                  </div>
+                )}
+
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed sm:text-[13px] ${
-                    m.sender === "user"
-                      ? "bg-blue-600 text-white"
-                      : "border border-slate-200 bg-white text-slate-700"
+                  className={`flex max-w-[82%] flex-col ${
+                    m.sender === "user" ? "items-end" : "items-start"
                   }`}
                 >
-                  {m.text}
-                </div>
-                {m.link && (
-                  <Link
-                    to={m.link.to}
-                    onClick={() => setOpen(false)}
-                    className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline"
+                  <div
+                    className={`px-3.5 py-2.5 text-[13px] leading-relaxed ${
+                      m.sender === "user"
+                        ? "rounded-2xl rounded-br-sm bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-xs"
+                        : "rounded-2xl rounded-bl-sm border border-slate-200/80 bg-white text-slate-700 shadow-2xs"
+                    }`}
                   >
-                    {m.link.label} <ArrowRight className="h-3 w-3" />
-                  </Link>
-                )}
+                    {m.text}
+                  </div>
+                  {m.link && (
+                    <Link
+                      to={m.link.to}
+                      onClick={() => setOpen(false)}
+                      className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 transition-colors hover:bg-blue-100"
+                    >
+                      {m.link.label} <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  )}
+                </div>
               </div>
             ))}
           </div>
 
-          {/* Quick Chips */}
-          <div className="flex gap-1.5 overflow-x-auto border-t border-slate-200/80 bg-white px-3 py-2">
-            {QUICK_PROMPTS.map((q) => (
-              <button
-                key={q}
-                type="button"
-                onClick={() => ask(q)}
-                className="shrink-0 rounded-full border border-slate-200 bg-[#F7F9FC] px-2.5 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
-              >
-                {q}
-              </button>
-            ))}
+          {/* Wrapped Quick Prompts (No Ugly Scrollbar) */}
+          <div className="flex flex-wrap gap-1.5 border-t border-slate-100 bg-white px-4 py-2.5">
+            {QUICK_PROMPTS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => ask(item.query)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-[#F7F9FC] px-3 py-1 text-[11px] font-semibold text-slate-700 transition-all hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
+                >
+                  <Icon className="h-3 w-3 text-blue-600" />
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
 
-          {/* Input */}
+          {/* Input Bar */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-slate-200 bg-white px-3 py-2.5"
+            className="border-t border-slate-100 bg-white px-3.5 pb-3.5 pt-2.5"
           >
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about services, products, careers..."
-              className="flex-1 bg-transparent text-xs text-[#0B132B] outline-none placeholder:text-slate-400 sm:text-sm"
-            />
-            <button
-              type="submit"
-              aria-label="Send message"
-              className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white transition-colors hover:bg-blue-700 cursor-pointer"
-            >
-              <Send className="h-3.5 w-3.5" />
-            </button>
+            <div className="flex items-center gap-2 rounded-2xl border border-slate-200 bg-slate-50/80 p-1.5 pl-3.5 transition-all focus-within:border-blue-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-blue-500/15">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Type your question..."
+                className="flex-1 bg-transparent text-[13px] text-[#0B132B] outline-none placeholder:text-slate-400"
+              />
+              <button
+                type="submit"
+                aria-label="Send message"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-xs transition-all hover:bg-blue-700 active:scale-95 cursor-pointer"
+              >
+                <Send className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </form>
         </div>
       )}
 
-      {/* Floating Toggle Button */}
+      {/* Floating Launcher Pill */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label="Open GaintPro Assistant"
-        className="ml-auto flex h-12 items-center gap-2 rounded-full bg-blue-600 px-4 text-sm font-semibold text-white shadow-lg shadow-blue-900/20 transition-all hover:bg-blue-700 hover:shadow-xl cursor-pointer"
+        aria-label={open ? "Close GaintPro Assistant" : "Open GaintPro Assistant"}
+        className="ml-auto flex h-12 items-center gap-2.5 rounded-full bg-gradient-to-r from-[#0B132B] to-blue-700 px-5 text-sm font-semibold text-white shadow-xl shadow-blue-950/25 ring-1 ring-white/15 transition-all hover:-translate-y-0.5 hover:shadow-2xl cursor-pointer"
       >
-        <MessageSquare className="h-4 w-4" />
-        <span className="hidden sm:inline">Ask GaintPro</span>
+        {open ? (
+          <>
+            <X className="h-4 w-4" />
+            <span className="hidden sm:inline">Close</span>
+          </>
+        ) : (
+          <>
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+            </span>
+            <MessageSquare className="h-4 w-4" />
+            <span className="hidden sm:inline">Ask GaintPro</span>
+          </>
+        )}
       </button>
     </div>
   );
