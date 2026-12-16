@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
-import { Footer, ConsultModal } from "@/components/ContactAndFooter";
+import { Footer } from "@/components/ContactAndFooter";
 import { PageLoader } from "@/components/PageLoader";
 import { HomePage } from "@/pages/HomePage";
 import { ServicesPage } from "@/pages/ServicesPage";
@@ -77,12 +77,12 @@ function RouteEffects() {
 }
 
 export function AppShell() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalService, setModalService] = useState<string | undefined>(undefined);
+  const navigate = useNavigate();
+  const [selectedService, setSelectedService] = useState<string | undefined>(undefined);
 
   function openConsult(service?: string) {
-    setModalService(service);
-    setModalOpen(true);
+    setSelectedService(service);
+    navigate("/contact");
   }
 
   return (
@@ -90,7 +90,7 @@ export function AppShell() {
       <PageLoader />
       <RouteEffects />
       <div className="min-h-screen flex flex-col bg-white">
-        <Navbar onOpenConsult={() => openConsult()} />
+        <Navbar />
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage onOpenConsult={openConsult} />} />
@@ -112,18 +112,13 @@ export function AppShell() {
             />
             <Route
               path="/contact"
-              element={<ContactPage preselectedService={modalService} />}
+              element={<ContactPage preselectedService={selectedService} />}
             />
             <Route path="/careers" element={<CareersPage />} />
             <Route path="*" element={<HomePage onOpenConsult={openConsult} />} />
           </Routes>
         </main>
-        <Footer onOpenConsult={() => openConsult()} />
-        <ConsultModal
-          open={modalOpen}
-          initialService={modalService}
-          onClose={() => setModalOpen(false)}
-        />
+        <Footer />
       </div>
     </>
   );

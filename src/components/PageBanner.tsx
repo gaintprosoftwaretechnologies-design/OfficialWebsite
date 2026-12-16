@@ -35,7 +35,7 @@ export function BottomCta({
   onOpenConsult,
   title = "Ready to start your next project?",
   description = "Talk directly with our Hyderabad delivery team about custom software development, cloud solutions, ArcGIS mapping, or dedicated voice operations.",
-  primaryLabel = "Book a Consultation",
+  primaryLabel = "Start a Project",
 }: {
   onOpenConsult: () => void;
   title?: string;

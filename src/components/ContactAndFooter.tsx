@@ -318,7 +318,7 @@ export function ContactSection({ preselectedService }: { preselectedService?: st
                     ) : (
                       <Send className="h-4 w-4" />
                     )}
-                    {loading ? "Sending..." : "Request Free Consultation"}
+                    {loading ? "Sending..." : "Send Enquiry"}
                   </button>
                 </form>
               )}

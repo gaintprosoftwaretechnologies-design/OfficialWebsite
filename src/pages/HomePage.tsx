@@ -424,7 +424,7 @@ export function HomePage({ onOpenConsult }: { onOpenConsult: (service?: string) 
                 title: "Discovery & Requirements",
                 desc: "We understand your business goals, technical or operational bottlenecks, and target timelines.",
                 bullets: [
-                  "30-minute consultation with our lead",
+                  "30-minute discovery call with our lead",
                   "Workflow & data audit",
                   "Mutual NDA signed upfront",
                 ],
@@ -595,7 +595,7 @@ export function HomePage({ onOpenConsult }: { onOpenConsult: (service?: string) 
         onOpenConsult={() => onOpenConsult()}
         title="Ready to build or scale with Gaintpro?"
         description="Talk directly with our Hyderabad team about custom software, cloud solutions, ArcGIS mapping, or our in-house HRM Portal & SnapBus platforms."
-        primaryLabel="Book a Consultation"
+        primaryLabel="Start a Project"
       />
     </>
   );
