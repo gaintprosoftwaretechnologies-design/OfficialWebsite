@@ -351,7 +351,7 @@ export function ContactSection({
 export function Footer({ onOpenConsult: _onOpenConsult }: { onOpenConsult?: () => void }) {
   return (
     <footer className="border-t border-slate-200 bg-[#F7F9FC] text-slate-600">
-      <div className="mx-auto max-w-7xl px-5 pb-8 pt-10 sm:px-6 sm:pt-12 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-12 pt-14 sm:px-6 sm:pb-14 sm:pt-20 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-4">
@@ -454,10 +454,10 @@ export function Footer({ onOpenConsult: _onOpenConsult }: { onOpenConsult?: () =
         {/* Large Brand Wordmark Watermark */}
         <div
           aria-hidden="true"
-          className="mt-10 select-none sm:mt-12"
+          className="mt-12 select-none sm:mt-16"
         >
           <div
-            className="h-10 w-full max-w-[340px] bg-gradient-to-r from-slate-300 via-blue-300/80 to-sky-400/75 sm:h-14 sm:max-w-[520px]"
+            className="h-14 w-full max-w-[420px] bg-gradient-to-r from-slate-300 via-blue-300/80 to-sky-400/75 sm:h-20 sm:max-w-[700px] lg:h-24 lg:max-w-[860px]"
             style={{
               WebkitMaskImage: `url(${gaintproWordmark})`,
               maskImage: `url(${gaintproWordmark})`,
