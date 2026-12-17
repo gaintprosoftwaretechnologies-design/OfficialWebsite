@@ -1,180 +1,168 @@
 import { useEffect, useRef, useState } from "react";
 import type * as THREE from "three";
 
-const RIBBON_VERTEX_SHADER = `
+const GLASS_VERTEX_SHADER = `
   uniform float uTime;
-  uniform float uPhase;
-  uniform float uTwistAmp;
-  uniform vec2 uPointer;
+  uniform vec2 uMouseLocal;
+  uniform float uMouseEnergy;
 
   varying vec2 vUv;
   varying vec3 vWorldPos;
   varying vec3 vNormalWorld;
+  varying float vElevation;
+
+  // Continuous, smooth domain-warped liquid-glass elevation field
+  float liquidWave(vec2 p, float t) {
+    // Sweeping diagonal S-curve flow from top-right down toward bottom-center
+    float s1 = p.x * 0.34 + p.y * 0.44;
+    float s2 = p.x * -0.26 + p.y * 0.38;
+
+    float warpX = sin(p.y * 0.22 + t * 0.42) * 1.35;
+    float warpY = cos(p.x * 0.20 - t * 0.36) * 1.05;
+
+    float f1 = sin(s1 * 1.15 + warpX * 0.55 - t * 0.65) * 1.10;
+    float f2 = sin(s2 * 1.50 + warpY * 0.48 + t * 0.52) * 0.58;
+    float f3 = cos((p.x * 0.55 - p.y * 0.22) - t * 0.78) * 0.28;
+
+    // Gentle cursor ripple distortion
+    float d = length(p - uMouseLocal);
+    float ripple = sin(d * 2.4 - t * 4.4) * exp(-d * 0.30) * uMouseEnergy * 0.55;
+    float lift = exp(-d * 0.36) * uMouseEnergy * 0.65;
+
+    return f1 + f2 + f3 + ripple + lift;
+  }
 
   void main() {
     vUv = uv;
     vec3 pos = position;
 
-    // Gentle living breath & subtle pointer-driven twist wave along the ribbon
-    float breath = sin(uv.x * 5.0 - uTime * 0.85 + uPhase) * 0.08;
-    float pointerWave = sin(uv.x * 3.5 + uPointer.x * 1.4) * uTwistAmp * 0.06;
-    pos += normal * (breath + pointerWave);
+    float h = liquidWave(pos.xy, uTime);
+    float eps = 0.10;
+    float hx = liquidWave(pos.xy + vec2(eps, 0.0), uTime);
+    float hy = liquidWave(pos.xy + vec2(0.0, eps), uTime);
 
+    pos.z += h;
+
+    vec3 localN = normalize(vec3(h - hx, h - hy, eps));
     vec4 worldPos = modelMatrix * vec4(pos, 1.0);
+
+    vElevation = h;
     vWorldPos = worldPos.xyz;
-    vNormalWorld = normalize(mat3(modelMatrix) * normal);
+    vNormalWorld = normalize(mat3(modelMatrix) * localN);
 
     gl_Position = projectionMatrix * viewMatrix * worldPos;
   }
 `;
 
-const RIBBON_FRAGMENT_SHADER = `
+const GLASS_FRAGMENT_SHADER = `
   uniform float uTime;
-  uniform float uPhase;
-  uniform float uOpacity;
   uniform vec3 uCameraPos;
-  uniform vec2 uPointer;
+  uniform vec2 uPointerNdc;
+  uniform float uMouseEnergy;
 
   varying vec2 vUv;
   varying vec3 vWorldPos;
   varying vec3 vNormalWorld;
+  varying float vElevation;
 
   void main() {
-    // Double-sided normal for twisted 3D ribbon folds
     vec3 N = normalize(vNormalWorld);
-    if (!gl_FrontFacing) N = -N;
     vec3 V = normalize(uCameraPos - vWorldPos);
 
-    // Dynamic studio lights shifting subtly with mouse pointer
-    vec3 L1 = normalize(vec3(0.55 + uPointer.x * 0.35, 0.82 + uPointer.y * 0.25, 0.65));
-    vec3 L2 = normalize(vec3(-0.65, 0.30, 0.55));
+    // Dynamic studio light shifting smoothly with pointer
+    vec3 L1 = normalize(vec3(
+      0.48 + uPointerNdc.x * 0.35 * uMouseEnergy,
+      0.78 + uPointerNdc.y * 0.25 * uMouseEnergy,
+      0.64
+    ));
+    vec3 L2 = normalize(vec3(-0.65, 0.32, 0.55));
 
-    float diff = max(dot(N, L1), 0.0);
+    float diff1 = max(dot(N, L1), 0.0);
+    float diff2 = max(dot(N, L2), 0.0);
+
     vec3 H1 = normalize(L1 + V);
-    vec3 H2 = normalize(L2 + V);
+    float silkySpec = pow(max(dot(N, H1), 0.0), 14.0);
+    float crispSpec = pow(max(dot(N, H1), 0.0), 56.0);
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.5);
 
-    // Sharp anisotropic-style specular highlights along twisted folds
-    float specSharp = pow(max(dot(N, H1), 0.0), 72.0);
-    float specBroad = pow(max(dot(N, H1), 0.0), 16.0);
-    float specRim   = pow(max(dot(N, H2), 0.0), 28.0);
+    // Flowing optical caustic light streaks refracting along the curves
+    float flowCoord = vWorldPos.x * 0.42 + vWorldPos.y * 0.56 - uTime * 0.45 + vElevation * 1.1;
+    float caustic1 = pow(0.5 + 0.5 * sin(flowCoord * 3.2 + sin(vWorldPos.y * 0.8 - uTime * 0.3)), 4.0);
+    float caustic2 = pow(0.5 + 0.5 * cos(flowCoord * 5.8 - vElevation * 1.8), 6.0);
+    float caustics = clamp(caustic1 * 0.65 + caustic2 * 0.55, 0.0, 1.0);
 
-    // Razor-sharp Fresnel rim highlights along curved edges
-    float fresnel = pow(1.0 - abs(dot(N, V)), 3.0);
+    // Rich optical glass palette (no muddy purple, no flat uniform opacity)
+    vec3 cCobalt = vec3(0.114, 0.306, 0.847); // #1d4ed8 deep cobalt inside curves
+    vec3 cSky    = vec3(0.376, 0.647, 0.980); // #60a5fa electric sky blue
+    vec3 cCyan   = vec3(0.220, 0.741, 0.973); // #38bdf8 bright cyan
+    vec3 cAqua   = vec3(0.024, 0.714, 0.831); // #06b6d4 optical cyan
+    vec3 cIce    = vec3(0.941, 0.976, 1.000); // #f0f9ff luminous ice-white
 
-    // Distance from ribbon centerline (0 at center, 1 at outer edges)
-    float edgeDist = abs(vUv.y - 0.5) * 2.0;
-    float edgeLine = smoothstep(0.76, 0.98, edgeDist);
+    float hNorm = smoothstep(-1.55, 1.55, vElevation);
 
-    // Fine internal longitudinal spun-glass / optical fibre streaks flowing along UV.x
-    float flowU = vUv.x * 6.0 - uTime * 0.55 + uPhase;
-    float streak1 = pow(0.5 + 0.5 * sin(vUv.y * 46.0 + sin(flowU) * 1.6), 4.0);
-    float streak2 = pow(0.5 + 0.5 * sin(vUv.y * 92.0 - cos(flowU * 1.3) * 1.2), 6.0);
-    float streaks = clamp(streak1 * 0.65 + streak2 * 0.55, 0.0, 1.0);
+    vec3 col = mix(cCobalt, cSky, smoothstep(0.05, 0.58, hNorm));
+    col = mix(col, mix(cCyan, cAqua, 0.35), smoothstep(0.45, 0.95, hNorm));
 
-    // Crisp brand palette: Royal Blue, Rich Cobalt, Sky Blue, Icy Cyan, Bright Pearl White
-    vec3 cCobalt = vec3(0.114, 0.306, 0.847); // #1d4ed8
-    vec3 cRoyal  = vec3(0.145, 0.388, 0.922); // #2563eb
-    vec3 cSky    = vec3(0.220, 0.741, 0.973); // #38bdf8
-    vec3 cIce    = vec3(0.729, 0.902, 0.992); // #bae6fd
-    vec3 cWhite  = vec3(1.000, 1.000, 1.000); // #ffffff
+    // Studio diffuse + caustic refractions + silky specular ridges
+    col = col * (0.55 + 0.48 * diff1) + cCyan * diff2 * 0.16;
+    col = mix(col, cIce, caustics * 0.52);
+    col += mix(cCyan, cIce, 0.65) * silkySpec * 0.38;
+    col += vec3(1.0) * crispSpec * 0.92;
+    col = mix(col, cIce, fresnel * 0.62);
 
-    float colorWave = 0.5 + 0.5 * sin(vUv.x * 4.2 - uTime * 0.4 + uPhase);
-    vec3 baseCol = mix(cCobalt, cRoyal, colorWave);
-    baseCol = mix(baseCol, cSky, smoothstep(0.25, 0.85, diff) * 0.75);
+    // Sweeping organic S-curve spatial envelope:
+    // Enters top-right -> wraps behind right dashboard card -> flows down into bottom center
+    // Keeps entire left side behind headline, subcopy & buttons pure crisp white
+    float sCenterX = 5.4 - smoothstep(4.2, -3.8, vWorldPos.y) * 5.2 + sin(vWorldPos.y * 0.45) * 1.1;
+    float distFromS = abs(vWorldPos.x - sCenterX);
+    float curveMask = 1.0 - smoothstep(2.2, 7.6, distFromS);
 
-    // Add crisp internal optical fibre streaks
-    vec3 col = mix(baseCol, cIce, streaks * 0.62);
-    col = mix(col, cWhite, streaks * specBroad * 0.65);
+    // Reinforce bottom-center wave sweep while keeping top-left completely clear
+    float bottomSweep = (1.0 - smoothstep(-4.2, -0.4, vWorldPos.y)) * smoothstep(-6.2, 1.5, vWorldPos.x);
+    float leftClear = smoothstep(-6.8, -0.6, vWorldPos.x);
 
-    // Sharp specular highlights & razor-sharp Fresnel/edge white-cyan rim
-    col += cIce * specBroad * 0.38;
-    col += cWhite * specSharp * 1.15;
-    col += cSky * specRim * 0.35;
-    col = mix(col, mix(cIce, cWhite, 0.65), clamp(fresnel * 0.78 + edgeLine * 0.82, 0.0, 1.0));
+    float envelope = clamp((curveMask * 0.92 + bottomSweep * 0.65) * leftClear, 0.0, 1.0);
 
-    // Taper cleanly at ribbon endpoints
-    float endFade = smoothstep(0.0, 0.10, vUv.x) * (1.0 - smoothstep(0.90, 1.0, vUv.x));
+    // Smooth edge falloff (zero hard cutoffs)
+    float edgeX = smoothstep(0.0, 0.12, vUv.x) * (1.0 - smoothstep(0.88, 1.0, vUv.x));
+    float edgeY = smoothstep(0.0, 0.12, vUv.y) * (1.0 - smoothstep(0.88, 1.0, vUv.y));
 
-    // Keep left side behind headline/subcopy/buttons 100% clean white
-    float leftFade = smoothstep(-5.8, 1.2, vWorldPos.x);
-
-    // Glass alpha: crisp edges & streaks, translucent interior so overlaps read clearly
-    float glassAlpha = 0.24 + streaks * 0.36 + fresnel * 0.34 + edgeLine * 0.42 + specSharp * 0.4;
-    float alpha = uOpacity * endFade * leftFade * clamp(glassAlpha, 0.0, 0.95);
-
-    gl_FragColor = vec4(clamp(col, 0.0, 1.0), alpha);
+    float alpha = envelope * edgeX * edgeY * (0.28 + 0.48 * hNorm + caustics * 0.22 + fresnel * 0.24);
+    gl_FragColor = vec4(clamp(col, 0.0, 1.0), clamp(alpha, 0.0, 0.88));
   }
 `;
 
-function buildTwistedRibbonGeometry(
-  three: typeof THREE,
-  curve: THREE.CatmullRomCurve3,
-  segments: number,
-  width: number,
-  twistTurns: number,
-  phaseOffset: number
-): THREE.BufferGeometry {
-  const frames = curve.computeFrenetFrames(segments, false);
-  const positions: number[] = [];
-  const normals: number[] = [];
-  const uvs: number[] = [];
-  const indices: number[] = [];
+const BOKEH_VERTEX_SHADER = `
+  attribute float aSize;
+  attribute float aAlpha;
+  attribute vec3 aColor;
 
-  for (let i = 0; i <= segments; i++) {
-    const u = i / segments;
-    const center = curve.getPointAt(u);
+  varying float vAlpha;
+  varying vec3 vColor;
 
-    const N = frames.normals[i];
-    const B = frames.binormals[i];
-
-    // Smoothly twist the ribbon cross-section along its length
-    const angle = u * twistTurns * Math.PI * 2 + phaseOffset;
-    const cosA = Math.cos(angle);
-    const sinA = Math.sin(angle);
-
-    // Twisted width vector & surface normal
-    const widthDir = new three.Vector3()
-      .addScaledVector(N, cosA)
-      .addScaledVector(B, sinA)
-      .normalize();
-    const surfNorm = new three.Vector3()
-      .addScaledVector(N, -sinA)
-      .addScaledVector(B, cosA)
-      .normalize();
-
-    // Gentle width taper near ends
-    const taper = 0.45 + 0.55 * Math.sin(u * Math.PI);
-    const halfW = (width * taper) * 0.5;
-
-    const pLeft = center.clone().addScaledVector(widthDir, -halfW);
-    const pRight = center.clone().addScaledVector(widthDir, halfW);
-
-    positions.push(pLeft.x, pLeft.y, pLeft.z);
-    positions.push(pRight.x, pRight.y, pRight.z);
-
-    normals.push(surfNorm.x, surfNorm.y, surfNorm.z);
-    normals.push(surfNorm.x, surfNorm.y, surfNorm.z);
-
-    uvs.push(u, 0);
-    uvs.push(u, 1);
-
-    if (i < segments) {
-      const a = i * 2;
-      const b = a + 1;
-      const c = a + 2;
-      const d = a + 3;
-      indices.push(a, b, c);
-      indices.push(b, d, c);
-    }
+  void main() {
+    vAlpha = aAlpha;
+    vColor = aColor;
+    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = clamp((150.0 / max(-mvPos.z, 1.0)) * aSize, 2.5, 18.0);
+    gl_Position = projectionMatrix * mvPos;
   }
+`;
 
-  const geo = new three.BufferGeometry();
-  geo.setAttribute("position", new three.Float32BufferAttribute(positions, 3));
-  geo.setAttribute("normal", new three.Float32BufferAttribute(normals, 3));
-  geo.setAttribute("uv", new three.Float32BufferAttribute(uvs, 2));
-  geo.setIndex(indices);
-  return geo;
-}
+const BOKEH_FRAGMENT_SHADER = `
+  varying float vAlpha;
+  varying vec3 vColor;
+
+  void main() {
+    vec2 uv = gl_PointCoord - vec2(0.5);
+    float d = length(uv);
+    if (d > 0.5) discard;
+    float soft = smoothstep(0.5, 0.12, d);
+    float core = smoothstep(0.22, 0.02, d);
+    vec3 col = mix(vColor, vec3(1.0), core * 0.6);
+    gl_FragColor = vec4(col, clamp((soft * 0.45 + core * 0.55) * vAlpha, 0.0, 0.85));
+  }
+`;
 
 export function Hero3DBackground({
   containerRef,
@@ -226,8 +214,8 @@ export function Hero3DBackground({
       const rect = container.getBoundingClientRect();
       const aspect = Math.max(rect.width, 1) / Math.max(rect.height, 1);
       const camera = new three.PerspectiveCamera(42, aspect, 0.1, 100);
-      const baseCamPos = new three.Vector3(0.0, 0.0, 11.8);
-      const lookTarget = new three.Vector3(0.8, -0.2, 0.0);
+      const baseCamPos = new three.Vector3(0.2, -0.1, 11.4);
+      const lookTarget = new three.Vector3(1.1, -0.2, -1.0);
       camera.position.copy(baseCamPos);
       camera.lookAt(lookTarget);
 
@@ -245,142 +233,98 @@ export function Hero3DBackground({
       const ro = new ResizeObserver(updateSize);
       ro.observe(container);
 
-      // 7 Sweeping Diagonal S-Curve Spun-Glass Ribbons:
-      // Entering top-right -> framing behind right dashboard card -> sweeping along bottom edge
-      const ribbonDefs = [
-        {
-          width: 1.55,
-          twist: 0.95,
-          phase: 0.0,
-          opacity: 0.92,
-          points: [
-            new three.Vector3(11.5, 5.2, -2.2),
-            new three.Vector3(7.4, 2.5, -0.8),
-            new three.Vector3(4.8, -0.8, 0.9),
-            new three.Vector3(1.2, -3.1, 0.2),
-            new three.Vector3(-4.2, -3.9, -1.6),
-          ],
-        },
-        {
-          width: 1.25,
-          twist: -0.85,
-          phase: 1.1,
-          opacity: 0.88,
-          points: [
-            new three.Vector3(12.2, 4.4, -1.2),
-            new three.Vector3(8.2, 1.8, 0.4),
-            new three.Vector3(5.6, -1.4, 1.4),
-            new three.Vector3(2.0, -3.4, 0.6),
-            new three.Vector3(-3.5, -4.3, -1.2),
-          ],
-        },
-        {
-          width: 1.85,
-          twist: 0.72,
-          phase: 2.3,
-          opacity: 0.82,
-          points: [
-            new three.Vector3(10.6, 5.6, -3.0),
-            new three.Vector3(6.2, 2.9, -1.6),
-            new three.Vector3(3.4, -0.3, -0.2),
-            new three.Vector3(-0.2, -2.9, -0.8),
-            new three.Vector3(-5.0, -3.7, -2.4),
-          ],
-        },
-        {
-          width: 0.95,
-          twist: 1.25,
-          phase: 3.4,
-          opacity: 0.94,
-          points: [
-            new three.Vector3(11.8, 3.6, -0.4),
-            new three.Vector3(8.8, 0.6, 1.2),
-            new three.Vector3(6.4, -2.2, 1.8),
-            new three.Vector3(2.6, -3.8, 1.0),
-            new three.Vector3(-2.6, -4.4, -0.8),
-          ],
-        },
-        {
-          width: 1.35,
-          twist: -1.05,
-          phase: 4.5,
-          opacity: 0.85,
-          points: [
-            new three.Vector3(9.8, 5.5, -1.8),
-            new three.Vector3(7.0, 3.2, 0.2),
-            new three.Vector3(4.2, 0.4, 1.1),
-            new three.Vector3(0.8, -2.6, 0.5),
-            new three.Vector3(-4.4, -4.0, -1.4),
-          ],
-        },
-        {
-          width: 0.78,
-          twist: 1.4,
-          phase: 5.2,
-          opacity: 0.9,
-          points: [
-            new three.Vector3(12.6, 2.6, -1.0),
-            new three.Vector3(9.4, -0.6, 0.6),
-            new three.Vector3(6.8, -2.9, 1.3),
-            new three.Vector3(3.0, -4.1, 0.4),
-            new three.Vector3(-1.8, -4.6, -1.0),
-          ],
-        },
-        {
-          width: 1.15,
-          twist: -0.78,
-          phase: 6.1,
-          opacity: 0.78,
-          points: [
-            new three.Vector3(11.0, 4.9, -3.5),
-            new three.Vector3(7.8, 1.4, -2.1),
-            new three.Vector3(4.6, -1.6, -0.6),
-            new three.Vector3(0.4, -3.5, -1.2),
-            new three.Vector3(-5.2, -4.1, -2.8),
-          ],
-        },
-      ];
+      const uniforms = {
+        uTime: { value: 0 },
+        uMouseLocal: { value: new three.Vector2(3.0, -0.5) },
+        uMouseEnergy: { value: 0 },
+        uCameraPos: { value: camera.position.clone() },
+        uPointerNdc: { value: new three.Vector2(0.25, 0.1) },
+      };
 
-      const geometries: THREE.BufferGeometry[] = [];
-      const materials: THREE.ShaderMaterial[] = [];
-      const meshes: THREE.Mesh[] = [];
-
-      ribbonDefs.forEach((def, idx) => {
-        const curve = new three.CatmullRomCurve3(def.points);
-        const geo = buildTwistedRibbonGeometry(
-          three,
-          curve,
-          180,
-          def.width,
-          def.twist,
-          def.phase
-        );
-        geometries.push(geo);
-
-        const mat = new three.ShaderMaterial({
-          uniforms: {
-            uTime: { value: 0 },
-            uPhase: { value: def.phase },
-            uOpacity: { value: def.opacity },
-            uTwistAmp: { value: idx % 2 === 0 ? 1.0 : -1.0 },
-            uCameraPos: { value: camera.position.clone() },
-            uPointer: { value: new three.Vector2(0.2, 0.1) },
-          },
-          vertexShader: RIBBON_VERTEX_SHADER,
-          fragmentShader: RIBBON_FRAGMENT_SHADER,
-          transparent: true,
-          depthWrite: false,
-          side: three.DoubleSide,
-        });
-        materials.push(mat);
-
-        const mesh = new three.Mesh(geo, mat);
-        scene.add(mesh);
-        meshes.push(mesh);
+      // High-resolution continuous curved liquid-glass mesh
+      const waveGeo = new three.PlaneGeometry(36, 26, 200, 140);
+      const waveMat = new three.ShaderMaterial({
+        uniforms,
+        vertexShader: GLASS_VERTEX_SHADER,
+        fragmentShader: GLASS_FRAGMENT_SHADER,
+        transparent: true,
+        depthWrite: false,
+        side: three.DoubleSide,
       });
 
+      const waveMesh = new three.Mesh(waveGeo, waveMat);
+      waveMesh.position.set(1.4, -0.3, -1.2);
+      waveMesh.rotation.set(-0.56, 0.16, -0.16);
+      scene.add(waveMesh);
+
+      // Subtle ambient dust / bokeh shimmer particles near the bottom wave crest & right curve
+      const BOKEH_COUNT = 85;
+      const bBase = new Float32Array(BOKEH_COUNT * 3);
+      const bPos = new Float32Array(BOKEH_COUNT * 3);
+      const bSizes = new Float32Array(BOKEH_COUNT);
+      const bAlphas = new Float32Array(BOKEH_COUNT);
+      const bColors = new Float32Array(BOKEH_COUNT * 3);
+
+      const cSky = new three.Color(0x60a5fa);
+      const cCyan = new three.Color(0x38bdf8);
+      const cIce = new three.Color(0xf0f9ff);
+
+      for (let i = 0; i < BOKEH_COUNT; i++) {
+        // Place along bottom wave crest and sweeping right curve
+        const t = Math.random();
+        const x = -2.5 + t * 12.0 + (Math.random() - 0.5) * 2.2;
+        const y = -3.4 + t * 5.2 + (Math.random() - 0.5) * 1.8;
+        const z = -1.2 + Math.random() * 2.6;
+
+        bBase[i * 3] = x;
+        bBase[i * 3 + 1] = y;
+        bBase[i * 3 + 2] = z;
+        bPos[i * 3] = x;
+        bPos[i * 3 + 1] = y;
+        bPos[i * 3 + 2] = z;
+
+        bSizes[i] = 0.55 + Math.random() * 1.15;
+        bAlphas[i] = 0.25 + Math.random() * 0.45;
+
+        const c = i % 3 === 0 ? cIce : i % 3 === 1 ? cCyan : cSky;
+        bColors[i * 3] = c.r;
+        bColors[i * 3 + 1] = c.g;
+        bColors[i * 3 + 2] = c.b;
+      }
+
+      const bokehGeo = new three.BufferGeometry();
+      const bPosAttr = new three.BufferAttribute(bPos, 3);
+      const bAlphaAttr = new three.BufferAttribute(bAlphas, 1);
+      bokehGeo.setAttribute("position", bPosAttr);
+      bokehGeo.setAttribute("aAlpha", bAlphaAttr);
+      bokehGeo.setAttribute("aSize", new three.BufferAttribute(bSizes, 1));
+      bokehGeo.setAttribute("aColor", new three.BufferAttribute(bColors, 3));
+
+      const bokehMat = new three.ShaderMaterial({
+        vertexShader: BOKEH_VERTEX_SHADER,
+        fragmentShader: BOKEH_FRAGMENT_SHADER,
+        transparent: true,
+        depthWrite: false,
+      });
+
+      const bokehPoints = new three.Points(bokehGeo, bokehMat);
+      scene.add(bokehPoints);
+
+      // Raycaster onto curved wave plane for gentle cursor ripple distortion
+      const raycaster = new three.Raycaster();
+      const ndc = new three.Vector2(0, 0);
+      const planeNormal = new three.Vector3(0, 0, 1).applyEuler(waveMesh.rotation);
+      const wavePlane = new three.Plane().setFromNormalAndCoplanarPoint(
+        planeNormal,
+        waveMesh.position
+      );
+      const hitPoint = new three.Vector3();
+      const localHit = new three.Vector3();
+
       const targetCamOffset = { x: 0, y: 0 };
-      const targetPointer = { x: 0.2, y: 0.1 };
+      const targetPointerNdc = { x: 0.25, y: 0.1 };
+      const targetMouseLocal = { x: 3.0, y: -0.5 };
+      let targetEnergy = 0;
 
       function handlePointerMove(e: PointerEvent) {
         if (!container) return;
@@ -392,15 +336,24 @@ export function Hero3DBackground({
 
         targetCamOffset.x = nx * 0.95;
         targetCamOffset.y = ny * 0.55;
-        targetPointer.x = nx;
-        targetPointer.y = ny;
+        targetPointerNdc.x = nx;
+        targetPointerNdc.y = ny;
+
+        ndc.set(nx, ny);
+        raycaster.setFromCamera(ndc, camera);
+        if (raycaster.ray.intersectPlane(wavePlane, hitPoint)) {
+          localHit.copy(hitPoint);
+          waveMesh.worldToLocal(localHit);
+          targetMouseLocal.x = localHit.x;
+          targetMouseLocal.y = localHit.y;
+          targetEnergy = 1.0;
+        }
       }
 
       function handlePointerLeave() {
         targetCamOffset.x = 0;
         targetCamOffset.y = 0;
-        targetPointer.x = 0.2;
-        targetPointer.y = 0.1;
+        targetEnergy = 0;
       }
 
       container.addEventListener("pointermove", handlePointerMove, { passive: true });
@@ -412,20 +365,34 @@ export function Hero3DBackground({
       function animate(now: number) {
         if (disposed) return;
         const elapsed = (now - startTime) * 0.001;
+        uniforms.uTime.value = elapsed;
 
-        // Smooth PerspectiveCamera 3D parallax
+        // Smooth PerspectiveCamera parallax
         camera.position.x += (baseCamPos.x + targetCamOffset.x - camera.position.x) * 0.055;
         camera.position.y += (baseCamPos.y + targetCamOffset.y - camera.position.y) * 0.055;
         camera.lookAt(lookTarget);
+        uniforms.uCameraPos.value.copy(camera.position);
 
-        materials.forEach((mat) => {
-          mat.uniforms.uTime.value = elapsed;
-          mat.uniforms.uCameraPos.value.copy(camera.position);
-          mat.uniforms.uPointer.value.x +=
-            (targetPointer.x - mat.uniforms.uPointer.value.x) * 0.06;
-          mat.uniforms.uPointer.value.y +=
-            (targetPointer.y - mat.uniforms.uPointer.value.y) * 0.06;
-        });
+        uniforms.uMouseLocal.value.x +=
+          (targetMouseLocal.x - uniforms.uMouseLocal.value.x) * 0.1;
+        uniforms.uMouseLocal.value.y +=
+          (targetMouseLocal.y - uniforms.uMouseLocal.value.y) * 0.1;
+        uniforms.uPointerNdc.value.x +=
+          (targetPointerNdc.x - uniforms.uPointerNdc.value.x) * 0.08;
+        uniforms.uPointerNdc.value.y +=
+          (targetPointerNdc.y - uniforms.uPointerNdc.value.y) * 0.08;
+        uniforms.uMouseEnergy.value +=
+          (targetEnergy - uniforms.uMouseEnergy.value) * 0.08;
+        targetEnergy *= 0.985;
+
+        // Gentle ambient bokeh shimmer drift
+        for (let i = 0; i < BOKEH_COUNT; i++) {
+          bPos[i * 3] = bBase[i * 3] + Math.sin(elapsed * 0.45 + i) * 0.25;
+          bPos[i * 3 + 1] = bBase[i * 3 + 1] + Math.cos(elapsed * 0.55 + i * 0.7) * 0.22;
+          bAlphas[i] = 0.22 + 0.38 * (0.5 + 0.5 * Math.sin(elapsed * 1.4 + i * 1.3));
+        }
+        bPosAttr.needsUpdate = true;
+        bAlphaAttr.needsUpdate = true;
 
         renderer.render(scene, camera);
         rafId = requestAnimationFrame(animate);
@@ -438,8 +405,10 @@ export function Hero3DBackground({
         ro.disconnect();
         container.removeEventListener("pointermove", handlePointerMove);
         container.removeEventListener("pointerleave", handlePointerLeave);
-        geometries.forEach((g) => g.dispose());
-        materials.forEach((m) => m.dispose());
+        waveGeo.dispose();
+        waveMat.dispose();
+        bokehGeo.dispose();
+        bokehMat.dispose();
         renderer.dispose();
         if (renderer.domElement.parentNode === mount) {
           mount.removeChild(renderer.domElement);
