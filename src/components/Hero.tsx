@@ -17,7 +17,7 @@ export function Hero({ onOpenConsult }: { onOpenConsult: () => void }) {
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/35 via-transparent to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pt-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-12 sm:pt-10 lg:px-8 lg:pb-10 lg:pt-10">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Column: Client-focused value proposition */}
           <div className="lg:col-span-6 animate-fade-up">
@@ -185,11 +185,11 @@ export function Hero({ onOpenConsult }: { onOpenConsult: () => void }) {
         </div>
 
         {/* Capability Trust Strip */}
-        <div className="mt-14 border-t border-slate-200/80 pt-8">
-          <p className="text-center text-xs font-semibold uppercase tracking-widest text-slate-400">
+        <div className="mt-8 border-t border-slate-200/80 pt-5 sm:mt-10 sm:pt-6">
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-600">
             What We Deliver
           </p>
-          <div className="mt-5 grid grid-cols-2 gap-4 text-center sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-4 grid grid-cols-2 gap-3 text-center sm:grid-cols-3 lg:grid-cols-6">
             {[
               "Custom Software & ERP",
               "Web & Mobile Apps",
