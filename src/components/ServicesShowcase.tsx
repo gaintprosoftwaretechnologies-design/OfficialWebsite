@@ -1,10 +1,29 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { SERVICES } from "@/data/siteData";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
 export function ServicesShowcase({ onOpenConsult }: { onOpenConsult: (service?: string) => void }) {
-  const [activeId, setActiveId] = useState(SERVICES[0].id);
+  const [searchParams] = useSearchParams();
+  const serviceParam = searchParams.get("service");
+  const [activeId, setActiveId] = useState(() => {
+    if (serviceParam && SERVICES.some((s) => s.id === serviceParam)) {
+      return serviceParam;
+    }
+    return SERVICES[0].id;
+  });
+
+  useEffect(() => {
+    if (serviceParam && SERVICES.some((s) => s.id === serviceParam)) {
+      setActiveId(serviceParam);
+      const timer = setTimeout(() => {
+        document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
+      }, 80);
+      return () => clearTimeout(timer);
+    }
+  }, [serviceParam]);
+
   const active = SERVICES.find((s) => s.id === activeId) ?? SERVICES[0];
 
   return (

@@ -378,12 +378,12 @@ export function Footer({ onOpenConsult: _onOpenConsult }: { onOpenConsult?: () =
                 Services
               </p>
               <ul className="mt-3.5 space-y-2.5 text-sm">
-                <li><Link to="/services" className="transition-colors hover:text-blue-600">Custom Software &amp; ERP</Link></li>
-                <li><Link to="/services" className="transition-colors hover:text-blue-600">Web &amp; Mobile Apps</Link></li>
-                <li><Link to="/services" className="transition-colors hover:text-blue-600">Cloud &amp; DevOps</Link></li>
-                <li><Link to="/services" className="transition-colors hover:text-blue-600">ArcGIS Mapping</Link></li>
-                <li><Link to="/services" className="transition-colors hover:text-blue-600">Voice Process &amp; BPO</Link></li>
-                <li><Link to="/services" className="transition-colors hover:text-blue-600">Consulting &amp; Staffing</Link></li>
+                <li><Link to="/services?service=custom-software#services" className="transition-colors hover:text-blue-600">Custom Software &amp; ERP</Link></li>
+                <li><Link to="/services?service=web-mobile#services" className="transition-colors hover:text-blue-600">Web &amp; Mobile Apps</Link></li>
+                <li><Link to="/services?service=cloud-devops#services" className="transition-colors hover:text-blue-600">Cloud &amp; DevOps</Link></li>
+                <li><Link to="/services?service=arcgis-mapping#services" className="transition-colors hover:text-blue-600">ArcGIS Mapping</Link></li>
+                <li><Link to="/services?service=voice-process#services" className="transition-colors hover:text-blue-600">Voice Process &amp; BPO</Link></li>
+                <li><Link to="/services?service=consulting-staffing#services" className="transition-colors hover:text-blue-600">Consulting &amp; Staffing</Link></li>
               </ul>
             </div>
 

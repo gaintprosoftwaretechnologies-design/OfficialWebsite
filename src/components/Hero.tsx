@@ -44,7 +44,7 @@ export function Hero({ onOpenConsult }: { onOpenConsult: () => void }) {
                 <ArrowRight className="h-4 w-4" />
               </button>
               <Link
-                to="/services"
+                to="/solutions"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50/40"
               >
                 Explore Solutions
@@ -186,9 +186,11 @@ export function Hero({ onOpenConsult }: { onOpenConsult: () => void }) {
 
         {/* Capability Trust Strip */}
         <div className="mt-8 border-t border-slate-200/80 pt-5 sm:mt-10 sm:pt-6">
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-slate-600">
-            What We Deliver
-          </p>
+          <div className="text-center">
+            <span className="inline-block rounded-full border border-slate-200/90 bg-white/95 px-4 py-1 text-xs font-bold uppercase tracking-widest text-[#0B132B] shadow-2xs">
+              What We Deliver
+            </span>
+          </div>
           <div className="mt-4 grid grid-cols-2 gap-3 text-center sm:grid-cols-3 lg:grid-cols-6">
             {[
               "Custom Software & ERP",
@@ -201,7 +203,7 @@ export function Hero({ onOpenConsult }: { onOpenConsult: () => void }) {
               <div
                 key={cap}
                 style={{ animationDelay: `${200 + idx * 60}ms` }}
-                className="animate-fade-up rounded-lg border border-slate-200/70 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 sm:text-sm"
+                className="animate-fade-up rounded-lg border border-slate-200/80 bg-white/95 px-3 py-2.5 text-xs font-semibold text-slate-700 shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:text-blue-700 sm:text-sm"
               >
                 {cap}
               </div>
