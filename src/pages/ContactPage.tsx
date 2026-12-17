@@ -56,7 +56,7 @@ export function ContactPage({ preselectedService }: { preselectedService?: strin
                   </div>
                 </div>
                 <a
-                  href="https://maps.google.com/?q=17.4771875,78.362565"
+                  href="https://maps.google.com/?cid=5423191792325828036"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0B132B] transition-colors hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700"
@@ -86,7 +86,7 @@ export function ContactPage({ preselectedService }: { preselectedService?: strin
                     </p>
                   </div>
                   <a
-                    href="https://www.google.com/maps/dir/?api=1&destination=17.4771875,78.362565"
+                    href="https://www.google.com/maps/dir/?api=1&destination=Laxmi+Narsimha+nilayam%2C+3-3%2C+380%2C+Subbaiah+Chandra+Bose+Nagar%2C+Hafeezpet%2C+Hyderabad%2C+Telangana+500049"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
