@@ -44,10 +44,10 @@ const FRAGMENT_SHADER = `
     w += (noise(p * 1.1 + vec2(t * 0.14, -t * 0.11)) - 0.5) * 0.45;
     w += (noise(p * 2.3 - vec2(t * 0.18, t * 0.12)) - 0.5) * 0.22;
 
-    // Smooth interactive cursor ripple
+    // Smooth interactive cursor ripple (strong, responsive 3D displacement)
     vec2 delta = uv - mouseUv;
     float dist = length(delta);
-    float ripple = sin(dist * 24.0 - t * 4.2) * exp(-dist * 4.6) * energy * 0.55;
+    float ripple = sin(dist * 28.0 - t * 5.2) * exp(-dist * 3.4) * energy * 1.15;
     return w + ripple;
   }
 
@@ -57,60 +57,62 @@ const FRAGMENT_SHADER = `
     vec2 uv = vec2((st.x - 0.5) * aspect, st.y - 0.5);
     vec2 mouseUv = vec2((u_mouse.x - 0.5) * aspect, u_mouse.y - 0.5);
 
-    float t = u_time * 0.72;
+    float t = u_time * 0.85;
 
-    // Finite-difference 3D surface normal for caustic refraction & specular highlights
-    float eps = 0.0045;
+    // Finite-difference 3D surface normal for crisp caustic refraction & specular highlights
+    float eps = 0.004;
     float hC = waterHeight(uv, t, mouseUv, u_mouseEnergy);
     float hX = waterHeight(uv + vec2(eps, 0.0), t, mouseUv, u_mouseEnergy);
     float hY = waterHeight(uv + vec2(0.0, eps), t, mouseUv, u_mouseEnergy);
 
-    vec3 normal = normalize(vec3((hC - hX) * 14.0, (hC - hY) * 14.0, 1.0));
+    vec3 normal = normalize(vec3((hC - hX) * 22.0, (hC - hY) * 22.0, 1.0));
 
-    // Directional sky light tilted subtly by cursor position
+    // Directional sky light tilted visibly by cursor position
     vec3 lightDir = normalize(vec3(
-      0.32 + (u_mouse.x - 0.5) * 0.18,
-      0.55 + (u_mouse.y - 0.5) * 0.14,
-      0.85
+      0.38 + (u_mouse.x - 0.5) * 0.35,
+      0.58 + (u_mouse.y - 0.5) * 0.28,
+      0.78
     ));
     vec3 viewDir = vec3(0.0, 0.0, 1.0);
     vec3 halfVec = normalize(lightDir + viewDir);
 
     float diffuse = clamp(dot(normal, lightDir), 0.0, 1.0);
-    float spec = pow(clamp(dot(normal, halfVec), 0.0, 1.0), 26.0);
+    float spec = pow(clamp(dot(normal, halfVec), 0.0, 1.0), 18.0);
 
-    // Caustic web intensity from normal curvature convergence
-    float caustic = pow(clamp(1.0 - abs(hX - hC) * 42.0, 0.0, 1.0), 3.0) * 0.35
-                  + pow(clamp(diffuse, 0.0, 1.0), 4.0) * 0.42;
+    // Sharp, luminous caustic web ridges
+    float slope = length(vec2(hX - hC, hY - hC)) * 45.0;
+    float caustic = pow(clamp(1.0 - slope, 0.0, 1.0), 2.4) * 0.62
+                  + pow(clamp(diffuse, 0.0, 1.0), 3.0) * 0.55;
 
-    // Soft moving volumetric light rays from top-right
-    float rayCoord = (st.x * 1.15 + st.y * 0.65) * 3.8 + (u_mouse.x - 0.5) * 0.25;
-    float rays = 0.5 + 0.5 * sin(rayCoord + t * 0.35 + noise(vec2(rayCoord * 0.5, t * 0.15)) * 1.6);
-    rays = pow(rays, 2.4) * smoothstep(0.05, 0.95, st.y) * 0.32;
+    // Distinct diagonal volumetric light rays from top-right
+    float rayCoord = (st.x * 1.25 + st.y * 0.72) * 4.4 + (u_mouse.x - 0.5) * 0.45;
+    float rays = 0.5 + 0.5 * sin(rayCoord + t * 0.45 + noise(vec2(rayCoord * 0.55, t * 0.2)) * 2.0);
+    rays = pow(rays, 2.0) * smoothstep(0.0, 0.95, st.y * 0.75 + st.x * 0.35) * 0.58;
 
-    // Light, airy corporate palette (crisp white -> ice blue -> soft cyan/royal blue accents)
-    vec3 cWhite = vec3(0.992, 0.996, 1.0);
-    vec3 cIce   = vec3(0.922, 0.957, 1.0);      // #ebf4ff
-    vec3 cSky   = vec3(0.796, 0.886, 0.996);    // #cbe2fe
-    vec3 cCyan  = vec3(0.722, 0.898, 0.992);    // #b8e5fd
-    vec3 cRoyal = vec3(0.231, 0.510, 0.965);    // #3b82f6
+    // Richer airy light-mode palette: ice-blue base -> sky/cyan -> royal-blue wave depth
+    vec3 cIce    = vec3(0.910, 0.949, 0.996);   // #e8f2fe
+    vec3 cSky    = vec3(0.718, 0.847, 0.992);   // #b7d8fd
+    vec3 cCyan   = vec3(0.490, 0.827, 0.988);   // #7dd3fc
+    vec3 cRoyal  = vec3(0.231, 0.510, 0.965);   // #3b82f6
+    vec3 cDeep   = vec3(0.145, 0.388, 0.922);   // #2563eb
+    vec3 cWhite  = vec3(1.0, 1.0, 1.0);
 
-    // Base atmospheric gradient (lighter on left for headline readability, richer ice-blue on right)
-    float rightSweep = smoothstep(0.0, 1.0, st.x * 0.78 + (1.0 - st.y) * 0.22);
-    vec3 col = mix(cWhite, cIce, 0.35 + 0.55 * rightSweep);
+    // Atmospheric sweep: clean & readable on left, deeper vibrant blue-cyan on right/top
+    float rightSweep = smoothstep(0.0, 1.0, st.x * 0.72 + st.y * 0.28);
+    vec3 col = mix(cIce, cSky, 0.38 + 0.58 * rightSweep);
 
-    // Blend 3D water wave depth & caustic glow
-    float waveMix = smoothstep(-0.45, 0.55, hC);
-    col = mix(col, cSky, waveMix * 0.36 * (0.45 + 0.55 * rightSweep));
-    col = mix(col, cCyan, clamp(caustic, 0.0, 1.0) * 0.38);
+    // 3D wave troughs & swells
+    float waveDepth = smoothstep(-0.6, 0.6, hC);
+    col = mix(col, mix(cSky, cRoyal, 0.32), (1.0 - waveDepth) * (0.35 + 0.45 * rightSweep));
+    col = mix(col, cCyan, clamp(caustic, 0.0, 1.0) * 0.48);
 
-    // Soft volumetric rays + crisp specular water glints
-    col += vec3(0.94, 0.97, 1.0) * rays * 0.45;
-    col += mix(cWhite, cRoyal, 0.22) * spec * 0.32;
+    // Luminous caustic highlights + volumetric sunbeams
+    col += mix(cWhite, cCyan, 0.35) * rays * 0.42;
+    col += mix(cWhite, cCyan, 0.25) * spec * 0.52;
 
-    // Subtle cursor glow halo
-    float cursorHalo = exp(-length(uv - mouseUv) * 3.8) * u_mouseEnergy * 0.08;
-    col = mix(col, cCyan, cursorHalo);
+    // Responsive cursor ripple highlight
+    float cursorHalo = exp(-length(uv - mouseUv) * 3.2) * u_mouseEnergy * 0.22;
+    col = mix(col, mix(cCyan, cDeep, 0.25), cursorHalo);
 
     gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
   }
@@ -291,15 +293,15 @@ export function Hero3DBackground({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
     >
       {/* Clean static atmospheric fallback (for SSR, reduced-motion, or non-WebGL) */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,#dbeafe_0%,#eff6ff_48%,#ffffff_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_35%,#bfdbfe_0%,#e0f2fe_45%,#f8fafc_100%)]" />
 
       {/* Interactive 3D WebGL Canvas */}
       <canvas
         ref={canvasRef}
-        className={`absolute inset-0 h-full w-full transition-opacity duration-700 ${
+        className={`relative z-10 block h-full w-full transition-opacity duration-500 ${
           webglReady ? "opacity-100" : "opacity-0"
         }`}
       />

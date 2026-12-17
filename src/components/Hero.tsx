@@ -13,9 +13,9 @@ export function Hero({ onOpenConsult }: { onOpenConsult: () => void }) {
     >
       {/* Interactive 3D Water Caustics & Light Rays Background */}
       <Hero3DBackground containerRef={sectionRef} />
-      {/* Soft readability gradient overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/75 via-white/40 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
+      {/* Subtle left-side readability wash only; keep right & center vivid */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/55 via-white/15 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pt-20">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">

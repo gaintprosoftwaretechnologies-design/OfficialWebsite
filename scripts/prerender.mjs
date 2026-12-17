@@ -169,4 +169,8 @@ for (const [route, meta] of Object.entries(ROUTE_META)) {
   console.log(`Prerendered ${route} -> ${path.relative(rootDir, outFile)}`);
 }
 
-fs.rmSync(ssrDir, { recursive: true, force: true });
+try {
+  fs.rmSync(ssrDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+} catch {
+  // Ignore transient Windows file-lock when cleaning up dist-ssr
+}
