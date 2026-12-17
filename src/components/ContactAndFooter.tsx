@@ -451,13 +451,13 @@ export function Footer({ onOpenConsult: _onOpenConsult }: { onOpenConsult?: () =
           </div>
         </div>
 
-        {/* Large Brand Wordmark Watermark */}
+        {/* Brand Wordmark Watermark */}
         <div
           aria-hidden="true"
-          className="mt-12 select-none sm:mt-16"
+          className="mt-10 select-none sm:mt-14"
         >
           <div
-            className="h-14 w-full max-w-[420px] bg-gradient-to-r from-slate-300 via-blue-300/80 to-sky-400/75 sm:h-20 sm:max-w-[700px] lg:h-24 lg:max-w-[860px]"
+            className="h-10 w-full max-w-[340px] bg-gradient-to-r from-slate-300 via-blue-300/80 to-sky-400/75 sm:h-14 sm:max-w-[520px] lg:h-16 lg:max-w-[600px]"
             style={{
               WebkitMaskImage: `url(${gaintproWordmark})`,
               maskImage: `url(${gaintproWordmark})`,
