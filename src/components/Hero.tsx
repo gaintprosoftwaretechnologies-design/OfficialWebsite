@@ -1,18 +1,20 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Layers, Map, Headphones, Activity } from "lucide-react";
-import heroBg from "../assets/hero-bg.jpg";
+import { Hero3DBackground } from "@/components/Hero3DBackground";
 
 export function Hero({ onOpenConsult }: { onOpenConsult: () => void }) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+
   return (
-    <section className="relative flex items-center overflow-hidden border-b border-slate-200/80 bg-white lg:min-h-[calc(100vh-104px)]">
-      {/* Hero Background Image */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${heroBg})` }}
-      />
+    <section
+      ref={sectionRef}
+      className="relative flex items-center overflow-hidden border-b border-slate-200/80 bg-white lg:min-h-[calc(100vh-104px)]"
+    >
+      {/* Interactive 3D Water Caustics & Light Rays Background */}
+      <Hero3DBackground containerRef={sectionRef} />
       {/* Soft readability gradient overlay */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/85 via-white/65 to-white/30" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/75 via-white/40 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pt-20">
