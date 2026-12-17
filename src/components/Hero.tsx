@@ -11,10 +11,10 @@ export function Hero({ onOpenConsult }: { onOpenConsult: () => void }) {
       ref={sectionRef}
       className="relative flex items-center overflow-hidden border-b border-slate-200/80 bg-white lg:min-h-[calc(100vh-104px)]"
     >
-      {/* Interactive 3D Water Caustics & Light Rays Background */}
+      {/* Interactive 3D Glass Waves Background */}
       <Hero3DBackground containerRef={sectionRef} />
-      {/* Subtle left-side readability wash only; keep right & center vivid */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/55 via-white/15 to-transparent" />
+      {/* Gentle left-edge readability wash & bottom section blend */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/35 via-transparent to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8 lg:pt-20">
