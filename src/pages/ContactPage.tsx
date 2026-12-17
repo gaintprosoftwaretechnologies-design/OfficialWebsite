@@ -1,3 +1,4 @@
+import { MapPin, ExternalLink } from "lucide-react";
 import { ContactSection } from "@/components/ContactAndFooter";
 import { Reveal } from "@/components/Reveal";
 import contactBg from "../assets/contact-bg.jpg";
@@ -32,6 +33,52 @@ export function ContactPage({ preselectedService }: { preselectedService?: strin
       </section>
 
       <ContactSection preselectedService={preselectedService} />
+
+      {/* Office Location Map */}
+      <section className="border-t border-slate-200/80 bg-white py-14 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="overflow-hidden rounded-3xl border border-slate-200 bg-[#F7F9FC] shadow-xs">
+              <div className="flex flex-col justify-between gap-4 border-b border-slate-200/80 bg-white p-6 sm:flex-row sm:items-center sm:px-8">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                    <MapPin className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h2 className="font-heading text-lg font-extrabold text-[#0B132B] sm:text-xl">
+                      Visit Our Hyderabad Office
+                    </h2>
+                    <p className="mt-1 text-sm text-slate-600">
+                      3-3, 380, Subbaiah Chandra Bose Nagar, beside Pochamma Temple,
+                      Kondapur, New Hafeezpet, Aditya Nagar, Hafeezpet, Hyderabad,
+                      Telangana 500049
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="https://maps.google.com/?q=17.4771875,78.362565"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-[#0B132B] transition-colors hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700"
+                >
+                  Open in Google Maps <ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
+
+              <div className="h-[340px] w-full sm:h-[420px]">
+                <iframe
+                  title="Gaintpro Software Technologies Hyderabad Office Location"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d951.408687455652!2d78.36256502314636!3d17.477187500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb936d8cf35671%3A0x4b430c33aa651dc4!2sLaxmi%20Narsimha%20nilayam!5e0!3m2!1sen!2sin!4v1797549532518!5m2!1sen!2sin"
+                  className="h-full w-full border-0"
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       <section className="border-t border-slate-200/80 bg-[#F7F9FC] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
