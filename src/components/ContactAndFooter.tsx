@@ -11,6 +11,7 @@ function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 import gaintproLogo from "../assets/gaintpro-logo.png";
+import gaintproWordmark from "../assets/gaintpro-wordmark.png";
 
 const WEB3FORMS_KEY =
   (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ||
@@ -450,7 +451,27 @@ export function Footer({ onOpenConsult: _onOpenConsult }: { onOpenConsult?: () =
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-slate-200/80 pt-6 text-center text-xs text-slate-500 sm:mt-10 sm:flex-row sm:text-left">
+        {/* Large Brand Wordmark Watermark */}
+        <div
+          aria-hidden="true"
+          className="mt-10 select-none sm:mt-12"
+        >
+          <div
+            className="h-10 w-full max-w-[340px] bg-gradient-to-r from-slate-300 via-blue-300/80 to-sky-400/75 sm:h-14 sm:max-w-[520px]"
+            style={{
+              WebkitMaskImage: `url(${gaintproWordmark})`,
+              maskImage: `url(${gaintproWordmark})`,
+              WebkitMaskRepeat: "no-repeat",
+              maskRepeat: "no-repeat",
+              WebkitMaskSize: "contain",
+              maskSize: "contain",
+              WebkitMaskPosition: "left center",
+              maskPosition: "left center",
+            }}
+          />
+        </div>
+
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-slate-200/80 pt-6 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
           <p>
             &copy; 2026 Gaintpro Software Technologies Private Limited. All rights
             reserved.
