@@ -65,15 +65,32 @@ export function ContactPage({ preselectedService }: { preselectedService?: strin
                 </a>
               </div>
 
-              <div className="h-[340px] w-full sm:h-[420px]">
+              <div className="relative h-[340px] w-full sm:h-[420px]">
                 <iframe
                   title="Gaintpro Software Technologies Hyderabad Office Location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d951.408687455652!2d78.36256502314636!3d17.477187500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb936d8cf35671%3A0x4b430c33aa651dc4!2sLaxmi%20Narsimha%20nilayam!5e0!3m2!1sen!2sin!4v1797549532518!5m2!1sen!2sin"
+                  src="https://maps.google.com/maps?q=17.4771875,78.362565&z=18&output=embed"
                   className="h-full w-full border-0"
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
+                <div className="pointer-events-auto absolute left-3 top-3 z-10 max-w-[260px] rounded-2xl border border-slate-200 bg-white/95 p-3.5 shadow-lg backdrop-blur-sm sm:left-4 sm:top-4">
+                  <p className="font-heading text-sm font-bold text-[#0B132B]">
+                    Gaintpro Software Technologies
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                    3-3, 380, Subbaiah Chandra Bose Nagar, Kondapur, Hafeezpet,
+                    Hyderabad 500049
+                  </p>
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&destination=17.4771875,78.362565"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline"
+                  >
+                    Get Directions <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
               </div>
             </div>
           </Reveal>
